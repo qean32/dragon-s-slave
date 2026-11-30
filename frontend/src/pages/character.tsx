@@ -1,8 +1,10 @@
-import { Card, GalleryCard, ImageGallery, Slider, Tag } from '@/component/ui';
+import { Card, GalleryCard, Slider } from '@/component/ui';
 import { Layout } from '@/component/core';
+import { Credits, Description, Header, Left, Stats } from '@/component/ui/side';
 
 export const Character = () => {
     const character = {
+        id: 1,
         name: 'Дворф-шаман',
         nameJp: 'Dwarf Shaman',
         kanji: '鉱人道士',
@@ -35,43 +37,30 @@ export const Character = () => {
             ]}
         >
             <div className="grid grid-cols-1 gap-6 min-[900px]:grid-cols-[260px_1fr] min-[900px]:gap-8 2xl:grid-cols-[320px_1fr] 2xl:gap-10">
-                <div className="flex flex-col gap-4">
-                    <ImageGallery images={character.gallery} />
-
-                    <div className="flex flex-wrap gap-2">
-                        <button className="flex w-fit items-center justify-center gap-2 rounded-xl bg-magic px-4 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90">*</button>
-                        <button className="flex w-fit items-center justify-center gap-2 rounded-xl border border-smoke-border bg-dark-card px-4 py-3 text-sm font-bold text-smoke transition-colors hover:bg-dark-hover">*</button>
-                        <button className="flex w-fit items-center justify-center gap-2 rounded-xl border border-smoke-border bg-dark-card px-4 py-3 text-sm font-bold text-dragon transition-colors hover:bg-dark-hover">*</button>
-                    </div>
-                </div>
+                <Left entityId={character.id} images={character.gallery} />
 
                 <div className="flex min-w-0 flex-col gap-6">
-                    <header>
-                        <h1 className="mb-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl min-[900px]:text-5xl 2xl:text-6xl">
-                            {character.name}
-                        </h1>
-                        <p className="text-base text-smoke-dark sm:text-lg">{character.nameJp}</p>
-                        <p className="mt-1 text-sm text-smoke-muted">{character.kanji}</p>
-                    </header>
+                    <Header
+                        name={character.name}
+                        nameJp={character.nameJp}
+                        kanji={character.kanji}
+                    />
 
-                    <div className="flex flex-col gap-2">
-                        <div className="flex flex-wrap items-center gap-3">
-                            <Tag className="flex items-center gap-1.5 border-dragon bg-dragon-soft text-smoke">{character.rating}</Tag>
-                            <Tag>{character.votes} голосов</Tag>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-3">
-                            {character.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}
-                        </div>
-                    </div>
+                    <Stats
+                        rating={character.rating}
+                        votes={character.votes}
+                        tags={character.tags}
+                    />
 
-                    <section>
-                        <h2 className="mb-3 text-xl font-bold text-white">Описание</h2>
-                        <p className="text-[15px] leading-relaxed text-smoke-dark">{character.description}</p>
-                    </section>
+                    <Description description={character.description} />
 
                     <Slider title="Галерея">
                         {character.gallery.map((image, index) => (
-                            <GalleryCard key={index} image={image} alt={`${character.name} - ${index + 1}`} />
+                            <GalleryCard
+                                key={index}
+                                image={image}
+                                alt={`${character.name} - ${index + 1}`}
+                            />
                         ))}
                     </Slider>
 
@@ -81,10 +70,7 @@ export const Character = () => {
                         ))}
                     </Slider>
 
-                    <div className="mt-4 flex w-fit items-center justify-end gap-2 text-sm text-smoke-muted">
-                        Автор:{' '}
-                        <span className="cursor-pointer text-magic-light hover:underline">{character.author}</span>
-                    </div>
+                    <Credits author={character.author} />
                 </div>
             </div>
         </Layout>

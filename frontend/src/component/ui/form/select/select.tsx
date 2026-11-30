@@ -63,7 +63,7 @@ export const Select = ({
                 className={cn(
                     'flex w-full min-w-0 items-center justify-between gap-2',
                     'rounded-xl border border-transparent bg-dark-primary px-3 py-2.5 sm:px-4 sm:py-3',
-                    'cursor-pointer transition-colors hover:bg-dragon-magic/20',
+                    'cursor-pointer transition-colors',
                     isChanged && 'outline-dragon outline',
                 )}
             >
