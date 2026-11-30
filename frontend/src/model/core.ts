@@ -16,6 +16,7 @@ export type relatedListType = relatedType[];
 
 export type MediaType = {
     rating: number,
+    description: string
     votes: number,
     author: string,
     related: relatedListType

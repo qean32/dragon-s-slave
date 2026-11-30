@@ -5,7 +5,6 @@ export type characterType = {
     tags: string[],
     name: string,
     otherNames: string[],
-    description: string,
     gallery: string[],
     entity: entityType,
 } & idType & MediaType;

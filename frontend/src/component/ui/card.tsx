@@ -7,7 +7,7 @@ interface Props {
     className?: string;
 }
 
-const PLACEHOLDER = '/placeholder.png';
+const SPARE = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAfP8eVFZ36a-UAn2_4lvtMlNErRUxJCFzUj4guck433nXWKMptf5uavY&s=10';
 
 export const Card = ({ data, variant = 'grid', className }: Props) => {
     const { title, subtitle, image } = mapEntity(data);
@@ -27,7 +27,7 @@ export const Card = ({ data, variant = 'grid', className }: Props) => {
                         src={image}
                         alt={title}
                         loading="lazy"
-                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-101"
                     />
                 ) : (
                     <div className="flex h-full w-full items-center justify-center text-sm text-smoke-muted">
@@ -58,7 +58,7 @@ function mapEntity(data: relatedType): {
         return {
             title: data.name,
             subtitle: data.otherNames[0],
-            image: data.gallery[0] ?? PLACEHOLDER,
+            image: data.gallery[0] ?? SPARE,
         };
     }
 
@@ -66,13 +66,13 @@ function mapEntity(data: relatedType): {
         return {
             title: data.name,
             subtitle: undefined,
-            image: PLACEHOLDER,
+            image: SPARE,
         };
     }
 
     return {
         title: data.name,
         subtitle: undefined,
-        image: data.gallery[0] ?? PLACEHOLDER,
+        image: data.gallery[0] ?? SPARE,
     };
 }

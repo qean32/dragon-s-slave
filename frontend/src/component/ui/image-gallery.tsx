@@ -11,7 +11,7 @@ export const ImageGallery = ({ images, className }: Props) => {
 
     return (
         <div className={cn('flex flex-col gap-3', className)}>
-            <div className="relative h-90 max-w-[60vh] w-full overflow-hidden rounded-2xl bg-dark-card sm:h-105 min-90:h-95 2xl:h-130">
+            <div className="relative h-80 max-w-[60vh] w-full overflow-hidden rounded-xl bg-dark-card sm:h-105 min-90:h-85 2xl:h-110">
                 <img
                     src={images[activeIdx]}
                     alt="Character"

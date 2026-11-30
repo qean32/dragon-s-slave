@@ -2,12 +2,10 @@ import { Card } from '@/component/ui';
 import { Title } from '@/component/ui/title';
 import { FilterCatalog } from '@/component/widget';
 import { Layout } from '@/component/core';
+import { characterMock, entityMock, mapMock, mechanicsMock, objectMock } from '@/config';
 
-const MOCK_ANIME = [
-    { id: 1, title: 'Убийца Гоблинов', type: 'TV Сериал', year: '2018', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10' },
-    { id: 2, title: 'Убийца Гоблинов: Корона меча', type: 'Фильм', year: '2020', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10' },
-    { id: 3, title: 'Убийца Гоблинов 2', type: 'TV Сериал', year: '2024', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10' },
-    { id: 4, title: 'Убийца Гоблинов: Приключение', type: 'OVA', year: '2022', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10' },
+const MOCK = [
+    entityMock, characterMock, mechanicsMock, mapMock, objectMock
 ];
 
 export const Catalog = () => (
@@ -34,8 +32,8 @@ export const Catalog = () => (
 
             <div className="flex min-w-0 flex-1 flex-col gap-8">
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-5 min-[900px]:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
-                    {MOCK_ANIME.map((anime) => (
-                        <Card key={anime.id} {...anime} />
+                    {MOCK.map((item) => (
+                        <Card key={item.id} data={item} />
                     ))}
                 </div>
             </div>

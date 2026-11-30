@@ -33,18 +33,33 @@ export const characterMock: characterType = {
     name: 'Дворф-шаман',
     otherNames: ['Dwarf Shaman'],
     gallery: [
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
         'https://shikimori.io/uploads/poster/characters/159323/main-8c7f91c1d11f577ea1342662a58317e1.webp',
         'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
     ],
     rating: 9.6,
     votes: 778,
     tags: ['Фэнтези', 'Приключения', 'Комедия'],
-    description:
-        'Авантюрист серебряного ранга из расы дворфов. Вместе с членами своей группы, эльфийкой-лучникой и ящером-монахом, пришёл к Убийце Гоблинов за помощью в уничтожении гоблинов, бесчинствующих из-за возрождения Короля Демонов в землях эльфов. Постоянно подшучивает над Эльфийкой-лучникой.',
+    description: `
+**Авантюрист серебряного ранга** из расы дворфов.
+
+## Группа
+
+Вместе с членами своей группы:
+
+- эльфийка-лучник
+- ящер-монах
+- сам дворф-шаман
+
+## Сюжет
+
+Пришёл к *Убийце Гоблинов* за помощью в уничтожении гоблинов, бесчинствующих из-за возрождения **Короля Демонов** в землях эльфов.
+
+> Постоянно подшучивает над Эльфийкой-лучникой.
+
+Подробнее: [Shikimori](https://shikimori.io)
+`.trim(),
     author: 'Rendels',
-    related: [],
+    related: [entityMock, entityMock, entityMock, entityMock],
     entity: entityMock,
 };
 
@@ -53,6 +68,8 @@ export const objectMock: objectType = {
     name: 'Меч Убийцы Гоблинов',
     description: 'Короткий меч, которым Убийца Гоблинов истребляет гоблинов.',
     gallery: [
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
         'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
     ],
     tags: ['Оружие', 'Меч'],
@@ -67,6 +84,8 @@ export const mapMock: mapType = {
     name: 'Пещера гоблинов',
     description: 'Подземная пещера, где обитают гоблины.',
     gallery: [
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
         'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
     ],
     tags: ['Пещера', 'Подземелье'],

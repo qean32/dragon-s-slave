@@ -39,7 +39,7 @@ export const FilterCatalog = ({ className }: Props) => {
                 <aside
                     className={cn(
                         'flex w-full flex-col gap-5 rounded-2xl bg-darkness px-5 pt-5 pb-8 sm:gap-6 sm:pb-10 2xl:gap-7 2xl:p-6',
-                        'sm:w-80 2xl:w-96',
+                        'sm:w-74 2xl:w-86',
                         className,
                     )}
                 >

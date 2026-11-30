@@ -4,7 +4,11 @@ import { Credits, Description, Header, Left, Stats } from '@/component/ui/side';
 import { characterType } from '@/model';
 import { characterMock } from '@/config';
 
-export const Character = (character: characterType = characterMock) => {
+interface Props {
+    character?: characterType;
+}
+
+export const Character = ({ character = characterMock }: Props) => {
 
     return (
         <Layout
