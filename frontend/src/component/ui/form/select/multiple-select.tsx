@@ -126,7 +126,7 @@ export const MultipleSelect = ({
                         role="listbox"
                         aria-multiselectable
                         className={cn(
-                            'z-50 flex flex-col rounded-xl bg-dark-primary p-1.5',
+                            'z-50 flex flex-col rounded-xl bg-dark-primary p-3',
                             'shadow-[0_5px_6px_rgba(220,38,38,0.020)]',
                             'transition-all duration-150 ease-out origin-top',
                             state === 'open'
@@ -138,7 +138,7 @@ export const MultipleSelect = ({
                             <ControlledSearch setValue={setQuery} value={query} />
                         </div>
 
-                        <div className="flex max-h-[40vh] flex-row flex-wrap gap-2 overflow-y-auto">
+                        <div className="flex max-h-[40vh] flex-row flex-wrap gap-2">
                             {!isEmpty ? (
                                 filteredOptions.map((opt) => (
                                     <Option

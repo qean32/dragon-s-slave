@@ -41,7 +41,7 @@ export const useSelect = ({
         setPos({
             top: rect.bottom + offset,
             left: rect.left,
-            width: rect.width * widthMultiplier,
+            width: 600,
         });
 
         setOpen(true);

@@ -62,14 +62,6 @@ function mapEntity(data: relatedType): {
         };
     }
 
-    if (!('gallery' in data)) {
-        return {
-            title: data.name,
-            subtitle: undefined,
-            image: SPARE,
-        };
-    }
-
     return {
         title: data.name,
         subtitle: undefined,

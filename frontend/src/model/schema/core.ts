@@ -27,7 +27,7 @@ export const name = z
 
 export const description = z
     .string()
-    .max(2000, { message: 'Максимальная длина - 2000' })
+    .max(2, { message: 'Максимальная длина - 2000' })
     .optional()
     .default('');
 

@@ -1,0 +1,56 @@
+import { cn } from '@/lib/func';
+import React from 'react';
+import { useFormContext } from 'react-hook-form';
+import { Title } from '../title';
+
+interface Props {
+    className?: string;
+    title: string;
+    name: string;
+}
+
+export const TextArea: React.FC<Props> = ({
+    className,
+    title,
+    name,
+}) => {
+    const { formState: { errors }, setValue } = useFormContext();
+    const textError = errors[name]?.message as string | undefined;
+
+    const editorRef = React.useRef<HTMLPreElement>(null);
+    const [code, setCode] = React.useState<string>("");
+
+    const handleInput = (e: React.FormEvent<HTMLPreElement>) => {
+        const text = e.currentTarget.textContent ?? '';
+        setCode(text);
+        setValue(name, text, { shouldValidate: true });
+    };
+
+    return (
+        <div>
+            <Title children={title} size='sm' />
+            <div className="relative mt-3">
+                {code == "" && (
+                    <p className="pointer-events-none absolute top-1.5 p-4 pt-3 text-sm opacity-20">
+                        ...
+                    </p>
+                )}
+
+                <pre
+                    ref={editorRef}
+                    contentEditable
+                    suppressContentEditableWarning
+                    onInput={handleInput}
+                    style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}
+                    className={cn(
+                        'min-h-50 rounded-md bg-dark p-4 outline-none',
+                        textError && 'outline outline-dragon',
+                        className,
+                    )}
+                />
+            </div>
+
+            <p className="min-h-5 text-xs text-dragon">{textError ?? ' '}</p>
+        </div>
+    );
+};

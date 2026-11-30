@@ -38,14 +38,6 @@ function mapHeader(data: relatedType): {
         };
     }
 
-    if (!('gallery' in data)) {
-        return {
-            name: data.name,
-            subtitle: undefined,
-            extra: undefined,
-        };
-    }
-
     return {
         name: data.name,
         subtitle: undefined,
