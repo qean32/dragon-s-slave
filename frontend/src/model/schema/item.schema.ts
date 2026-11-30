@@ -1,7 +1,7 @@
 import z from "zod";
 import { tags, name, description, label, gallery } from "./core";
 
-export const objectSchema = z.object({
+export const itemSchema = z.object({
     tags: tags,
     name: name,
     description: description,
@@ -9,4 +9,4 @@ export const objectSchema = z.object({
     gallery: gallery,
 });
 
-export type objectFormSchema = z.infer<typeof objectSchema>;
+export type itemFormSchema = z.infer<typeof itemSchema>;

@@ -2,13 +2,13 @@ import { characterType } from "./character.type";
 import { entityType } from "./entity.type";
 import { mapType } from "./map.type";
 import { mechanicsType } from "./mechanics.type";
-import { objectType } from "./object.type";
+import { itemType } from "./item.type";
 
 export type idType = { id: number }
 
 export type relatedType =
     | entityType
-    | objectType
+    | itemType
     | characterType
     | mechanicsType
     | mapType;

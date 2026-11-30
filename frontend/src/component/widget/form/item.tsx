@@ -1,15 +1,15 @@
 import { useMyForm } from '@/lib/hook';
-import { objectFormSchema, objectSchema } from '@/model';
+import { itemFormSchema, itemSchema } from '@/model';
 import { FormProvider } from 'react-hook-form';
 
 interface Props {
 }
 
-export const ObjectForm = ({ }: Props) => {
+export const ItemForm = ({ }: Props) => {
     const { form, submitHandler } =
-        useMyForm<objectFormSchema>(
-            objectSchema,
-            (data: objectFormSchema) => { },
+        useMyForm<itemFormSchema>(
+            itemSchema,
+            (data: itemFormSchema) => { },
             () => { }
         )
 

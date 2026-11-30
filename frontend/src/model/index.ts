@@ -5,6 +5,6 @@ export * from './core';
 export * from './character.type';
 export * from './entity.type';
 export * from './map.type';
-export * from './object.type';
+export * from './item.type';
 export * from './mechanics.type';
 export * from './tag.type';

@@ -1,4 +1,4 @@
-import { characterType, entityType, objectType, mapType, mechanicsType, relatedListType } from "@/model";
+import { characterType, entityType, itemType, mapType, mechanicsType, relatedListType } from "@/model";
 
 export const tip = [
     'Общайтесь с командой — хорошая коммуникация важна для успеха.',
@@ -40,30 +40,30 @@ export const characterMock: characterType = {
     votes: 778,
     tags: ['Фэнтези', 'Приключения', 'Комедия'],
     description: `
-**Авантюрист серебряного ранга** из расы дворфов.
-
-## Группа
-
-Вместе с членами своей группы:
-
-- эльфийка-лучник
-- ящер-монах
-- сам дворф-шаман
-
-## Сюжет
-
-Пришёл к *Убийце Гоблинов* за помощью в уничтожении гоблинов, бесчинствующих из-за возрождения **Короля Демонов** в землях эльфов.
-
-> Постоянно подшучивает над Эльфийкой-лучникой.
-
-Подробнее: [Shikimori](https://shikimori.io)
+        **Авантюрист серебряного ранга** из расы дворфов.
+        
+        ## Группа
+        
+        Вместе с членами своей группы:
+        
+        - эльфийка-лучник
+        - ящер-монах
+        - сам дворф-шаман
+        
+        ## Сюжет
+        
+        Пришёл к *Убийце Гоблинов* за помощью в уничтожении гоблинов, бесчинствующих из-за возрождения **Короля Демонов** в землях эльфов.
+        
+        > Постоянно подшучивает над Эльфийкой-лучникой.
+        
+        Подробнее: [Shikimori](https://shikimori.io)
 `.trim(),
     author: 'Rendels',
     related: [entityMock, entityMock, entityMock, entityMock],
     entity: entityMock,
 };
 
-export const objectMock: objectType = {
+export const itemMock: itemType = {
     id: 1,
     name: 'Меч Убийцы Гоблинов',
     description: 'Короткий меч, которым Убийца Гоблинов истребляет гоблинов.',
@@ -97,6 +97,15 @@ export const mapMock: mapType = {
 
 export const mechanicsMock: mechanicsType = {
     id: 1,
+    gallery: [
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
+    ],
     name: 'Система рангов',
     description: 'Авантюристы делятся на ранги: медный, серебряный, золотой и т.д.',
     tags: ['Ранги', 'Прогрессия'],
@@ -109,7 +118,7 @@ export const mechanicsMock: mechanicsType = {
 export const relatedMock: relatedListType = [
     { ...characterMock, id: 2, name: 'Убийца Гоблинов' },
     { ...entityMock, id: 3 },
-    { ...objectMock, id: 4 },
+    { ...itemMock, id: 4 },
     { ...mapMock, id: 5 },
     { ...mechanicsMock, id: 6 },
 ];

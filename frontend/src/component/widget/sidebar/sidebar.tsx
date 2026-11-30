@@ -2,7 +2,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Logo } from '@/component/ui';
 import { cn } from '@/lib/func';
 import { SidebarItem } from './sidebar-item';
-import { BookIcon, CommunityIcon, ForgeIcon, HomeIcon, LogoIcon, MapIcon, PersonIcon } from '@/assets/icon';
+import { BookIcon, CommunityIcon, HomeIcon, LogoIcon, PersonIcon } from '@/assets/icon';
 
 interface Props {
     className?: string;
@@ -68,16 +68,28 @@ export const Sidebar = ({ className }: Props) => {
                     active={isActive('/character/1')}
                 />
                 <SidebarItem
-                    icon={<ForgeIcon />}
-                    label="создание предмета"
-                    onClick={() => navigate('/create-item')}
-                    active={isActive('/create-item')}
+                    icon={<PersonIcon />}
+                    label="сущесвто"
+                    onClick={() => navigate('/entity/1')}
+                    active={isActive('/entity/1')}
                 />
                 <SidebarItem
-                    icon={<MapIcon />}
-                    label="создание карты"
-                    onClick={() => navigate('/create-map')}
-                    active={isActive('/create-map')}
+                    icon={<PersonIcon />}
+                    label="карта"
+                    onClick={() => navigate('/map/1')}
+                    active={isActive('/map/1')}
+                />
+                <SidebarItem
+                    icon={<PersonIcon />}
+                    label="обьект"
+                    onClick={() => navigate('/item/1')}
+                    active={isActive('/item/1')}
+                />
+                <SidebarItem
+                    icon={<PersonIcon />}
+                    label="механика"
+                    onClick={() => navigate('/mechanics/1')}
+                    active={isActive('/mechanics/1')}
                 />
             </nav>
 

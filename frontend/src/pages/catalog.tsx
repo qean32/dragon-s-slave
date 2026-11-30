@@ -2,10 +2,10 @@ import { Card } from '@/component/ui';
 import { Title } from '@/component/ui/title';
 import { FilterCatalog } from '@/component/widget';
 import { Layout } from '@/component/core';
-import { characterMock, entityMock, mapMock, mechanicsMock, objectMock } from '@/config';
+import { characterMock, entityMock, mapMock, mechanicsMock, itemMock } from '@/config';
 
 const MOCK = [
-    entityMock, characterMock, mechanicsMock, mapMock, objectMock
+    entityMock, characterMock, mechanicsMock, mapMock, itemMock
 ];
 
 export const Catalog = () => (

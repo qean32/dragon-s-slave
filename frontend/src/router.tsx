@@ -15,16 +15,19 @@ export const Router = () => {
                 <Route element={<page.Test />} path="/test" />
                 <Route element={<page.Catalog />} path="/catalog" />
 
+                <Route element={<page.Profile />} path="/profile/:id" />
+
                 <Route element={<page.Character />} path="/character/:id" />
                 <Route element={<page.Item />} path="/item/:id" />
                 <Route element={<page.Map />} path="/map/:id" />
-                <Route element={<page.Map />} path="/entity/:id" />
-                <Route element={<page.Profile />} path="/profile/:id" />
+                <Route element={<page.Entity />} path="/entity/:id" />
+                <Route element={<page.Mechanics />} path="/mechanics/:id" />
 
                 <Route element={<ProtectedRouteAuth><page.CreateCharacter /></ProtectedRouteAuth>} path="/create-character" />
                 <Route element={<ProtectedRouteAuth><page.CreateMap /></ProtectedRouteAuth>} path="/create-map" />
                 <Route element={<ProtectedRouteAuth><page.CreateItem /></ProtectedRouteAuth>} path="/create-item" />
-                <Route element={<ProtectedRouteAuth><page.CreateEntity /></ProtectedRouteAuth>} path="/entity-item" />
+                <Route element={<ProtectedRouteAuth><page.CreateEntity /></ProtectedRouteAuth>} path="/create-entity" />
+                <Route element={<ProtectedRouteAuth><page.CreateMechanics /></ProtectedRouteAuth>} path="/create-mechanics" />
 
                 <Route element={<page._404 />} path="*" />
             </Routes>
