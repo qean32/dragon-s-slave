@@ -11,7 +11,7 @@ export const ImageGallery = ({ images, className }: Props) => {
 
     return (
         <div className={cn('flex flex-col gap-3', className)}>
-            <div className="relative aspect-3/4 w-full max-h-[60vh] overflow-hidden rounded-2xl border border-smoke-border bg-dark-card sm:aspect-2/3 lg:max-h-[70vh] 2xl:max-h-140">
+            <div className="relative h-90 max-w-[60vh] w-full overflow-hidden rounded-2xl border border-smoke-border bg-dark-card sm:h-105 min-90:h-95 2xl:h-130">
                 <img
                     src={images[activeIdx]}
                     alt="Character"
@@ -20,7 +20,7 @@ export const ImageGallery = ({ images, className }: Props) => {
             </div>
 
             {images.length > 1 && (
-                <div className="flex gap-2 overflow-x-auto pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-width:none">
+                <div className="flex gap-2 overflow-x-auto pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none">
                     {images.map((img, idx) => (
                         <button
                             key={idx}

@@ -10,7 +10,7 @@ export const GalleryCard = ({ image, alt }: Props) => (
                 src={image}
                 alt={alt}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:opacity-70 opacity-100"
             />
         </div>
     </div>
