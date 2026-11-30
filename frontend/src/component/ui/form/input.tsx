@@ -1,4 +1,4 @@
-import React, { forwardRef, useId } from 'react';
+import React, { useId } from 'react';
 import { cn } from '@/lib/func';
 import { useFormContext, useFormState } from 'react-hook-form';
 
@@ -7,53 +7,50 @@ interface Props extends React.ComponentProps<'input'> {
     name: string;
 }
 
-export const TextInput = forwardRef<HTMLInputElement, Props>(
-    (
-        {
-            className,
-            title,
-            name,
-            ...rest
-        },
-    ) => {
-        const id = useId();
-        const { register, control } = useFormContext();
-        const { errors } = useFormState({ control });
+export const TextInput: React.FC<Props> = ({ className, title, name, id: idProp, ...rest }: Props) => {
+    const id = useId();
+    const { register, control } = useFormContext();
+    const { errors } = useFormState({ control });
 
-        const textError = errors[name]?.message as string | undefined;
+    const textError = errors[name]?.message as string | undefined;
 
+    return (
+        <div className={cn('relative flex flex-col gap-1', className)}>
+            {title && (
+                <label
+                    htmlFor={id}
+                    className="mb-0.5 text-sm font-semibold tracking-wide text-dragon-text-secondary sm:text-[14px]"
+                >
+                    {title}
+                </label>
+            )}
 
-        return (
-            <div className={cn('relative flex flex-col gap-1', className)}>
-                {title && (
-                    <label
-                        htmlFor={id}
-                        className="text-[14px] mb-0.5 font-semibold tracking-wide text-dragon-text-secondary"
-                    >
-                        {title}
-                    </label>
+            <input
+                {...rest}
+                {...register(name)}
+                id={id}
+                placeholder={rest.placeholder ?? ''}
+                aria-invalid={!!textError}
+                aria-describedby={textError ? `${id}-error` : undefined}
+                className={cn(
+                    'w-full rounded-md px-3 py-1.5 text-sm outline-1 transition-colors',
+                    textError
+                        ? 'outline-dragon'
+                        : 'outline-platinum focus:outline-dragon',
                 )}
+            />
 
-                <input
-                    {...rest}
-                    {...register(name)}
-                    id={id}
-                    placeholder={rest.placeholder ?? ''}
-                    aria-invalid={!!textError}
-                    className={cn(
-                        'w-full rounded-md outline-1 outline-platinum px-3 py-1.5 text-sm',
-                        'transition-colors',
-                        textError
-                            ? 'outline-1 outline-platinum'
-                            : 'outline-1 outline-dragon',
-                    )}
-                />
-                <div className="h-1">
-                    <p className='text-[12px] text-dragon'>{textError ? textError : " "}</p>
-                </div>
+            <div className="min-h-5">
+                <p
+                    id={`${id}-error`}
+                    className="text-xs text-dragon"
+                    role={textError ? 'alert' : undefined}
+                >
+                    {textError ?? ' '}
+                </p>
             </div>
-        );
-    },
-);
+        </div>
+    );
+}
 
 TextInput.displayName = 'TextInput';

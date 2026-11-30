@@ -11,7 +11,7 @@ interface Props {
     options: optionInterface[];
     className?: string;
     value?: string;
-    name: string
+    name: string;
     defaultValue?: string;
     onChange?: (value: string) => void;
 }
@@ -26,15 +26,16 @@ export const Select = ({
     defaultValue,
     onChange,
 }: Props) => {
-    const { setValue } = useFormContext()
+    const { setValue } = useFormContext();
     const [innerValue, setInnerValue] = React.useState(
         defaultValue ?? options[0]?.value ?? '',
     );
     const value = valueProp ?? innerValue;
+    const isChanged = value !== options[0]?.value;
 
     React.useEffect(() => {
-        setValue(name, value)
-    }, [value])
+        setValue(name, value, { shouldValidate: true });
+    }, [name, value, setValue]);
 
     const { open, state, triggerRef, toggleMenu, closeMenu, panelProps } = useSelect();
 
@@ -47,24 +48,26 @@ export const Select = ({
     };
 
     return (
-        <div className={cn('flex w-full flex-col gap-2 ', className)}>
+        <div className={cn('flex w-full flex-col gap-2', className)}>
             <div className="flex items-center gap-2 pl-2 text-dragon-magic">
                 <span className="flex h-4 w-5 items-center justify-center">{icon}</span>
-                <span className="text-[12px] font-bold">{title}</span>
+                <span className="text-[11px] font-bold sm:text-[12px] 2xl:text-[13px]">{title}</span>
             </div>
 
             <button
                 ref={triggerRef}
                 type="button"
                 onClick={toggleMenu}
+                aria-haspopup="listbox"
+                aria-expanded={open}
                 className={cn(
-                    'flex w-full items-center justify-between',
-                    'rounded-xl border border-transparent bg-dark-primary px-3 py-2.5',
+                    'flex w-full min-w-0 items-center justify-between gap-2',
+                    'rounded-xl border border-transparent bg-dark-primary px-3 py-2.5 sm:px-4 sm:py-3',
                     'cursor-pointer transition-colors hover:bg-dragon-magic/20',
-                    value != options[0].value && 'outline-dragon outline',
+                    isChanged && 'outline-dragon outline',
                 )}
             >
-                <span className={cn("truncate text-sm font-medium", value != options[0].value && 'text-dragon')}>
+                <span className={cn('truncate text-sm font-medium', isChanged && 'text-dragon')}>
                     {selectedLabel || '-'}
                 </span>
                 <svg

@@ -13,25 +13,24 @@ export const RegistrationForm = ({ onSwitch }: Props) => {
             registrationSchema,
             (data: registrationFormSchema) => { },
             () => { }
-        )
+        );
 
     return (
         <FormProvider {...form}>
-            <form onSubmit={submitHandler} className="flex flex-1 flex-col gap-4">
-                <TextInput name="email" type="email" title="Почта" autoComplete="email" maxLength={64} required />
-                <TextInput name="password" type="password" title="Пароль" autoComplete="new-password" required />
-                <TextInput name="confirmPassword" type="password" title="Повторите пароль" autoComplete="new-password" required />
+            <form onSubmit={submitHandler} noValidate className="flex flex-1 flex-col gap-2">
+                <TextInput name="email" type="email" title="Почта" autoComplete="email" maxLength={64} />
+                <TextInput name="password" type="password" title="Пароль" autoComplete="new-password" />
+                <TextInput name="confirmPassword" type="password" title="Повторите пароль" autoComplete="new-password" />
 
                 <Checkbox
                     name="terms"
-                    required
                     title="Мне больше 18 лет и я согласен с условиями конфиденциальности"
                 />
 
                 <div className="mt-auto flex flex-col gap-2">
                     <Button type="submit" variant="secondary" size="md" fullWidth>Зарегистрироваться</Button>
-                    <GoogleButton />
-                    <HiddenButton onClick={onSwitch}>Нет аккаунта? Зарегистрироваться</HiddenButton>
+                    <GoogleButton mode="register" />
+                    <HiddenButton onClick={onSwitch} className='pt-1' >Уже есть аккаунт? Войти</HiddenButton>
                 </div>
             </form>
         </FormProvider>

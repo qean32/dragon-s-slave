@@ -17,7 +17,7 @@ export const SidebarItem = ({
     onClick,
     href,
 }: SidebarItemProps) => {
-    const Comp = href ? 'a' : 'div';
+    const Comp = href ? 'a' : 'button';
 
     return (
         <Hint className="w-fit" positioning={{ placement: 'right', gutter: '0px' }}>
@@ -32,6 +32,7 @@ export const SidebarItem = ({
                         'relative flex h-11 w-11 items-center justify-center rounded-xl',
                         'transition-colors duration-200',
                         'outline-none focus-visible:ring-2 focus-visible:ring-dragon-magic',
+                        '2xl:h-12 2xl:w-12',
                         active && 'bg-dragon/10 text-dragon-text-primary',
                     )}
                 >

@@ -13,18 +13,18 @@ export const LoginForm = ({ onSwitch }: Props) => {
             loginSchema,
             (data: loginFormSchema) => { },
             () => { }
-        )
+        );
 
     return (
         <FormProvider {...form}>
-            <form onSubmit={submitHandler} className="flex flex-1 flex-col gap-4" >
-                <TextInput name="email" type="email" title="Почта" autoComplete="email" required />
-                <TextInput name="password" type="password" title="Пароль" autoComplete="current-password" required />
+            <form onSubmit={submitHandler} noValidate className="flex flex-1 flex-col gap-2">
+                <TextInput name="email" type="email" title="Почта" autoComplete="email" />
+                <TextInput name="password" type="password" title="Пароль" autoComplete="current-password" />
 
                 <div className="mt-auto flex flex-col gap-2">
                     <Button type="submit" variant="secondary" size="md" fullWidth>Войти</Button>
                     <GoogleButton />
-                    <HiddenButton onClick={onSwitch}>Нет аккаунта? Зарегистрироваться</HiddenButton>
+                    <HiddenButton onClick={onSwitch} className='pt-1' >Нет аккаунта? Зарегистрироваться</HiddenButton>
                 </div>
             </form>
         </FormProvider>

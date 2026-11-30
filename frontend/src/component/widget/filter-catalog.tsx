@@ -2,7 +2,7 @@ import { cn } from '@/lib/func';
 import { LogoIcon, ThreePointIcon } from '@/assets/icon';
 import { HiddenButton, MultipleSelect, Search, Select } from '@/component/ui';
 import { useMyForm } from '@/lib/hook';
-import { loginFormSchema, loginSchema } from '@/model';
+import { filterFormSchema, filterSchema } from '@/model'; // замени на свою filterSchema
 import { FormProvider } from 'react-hook-form';
 import { Title } from '../ui/title';
 
@@ -27,48 +27,47 @@ export const STATUS_OPTIONS = [
 ];
 
 export const FilterCatalog = ({ className }: Props) => {
-    const { form, clear } =
-        useMyForm<loginFormSchema>(
-            loginSchema,
-            (data: loginFormSchema) => { },
-            () => { }
-        );
+    const { form, clear } = useMyForm<filterFormSchema>(
+        filterSchema,
+        (data: filterFormSchema) => { },
+        () => { },
+    );
 
     return (
         <FormProvider {...form}>
-            <form>
-                <aside className={cn(
-                    'flex w-80 flex-col gap-6 rounded-2xl bg-darkness pb-10 p-5',
-                    className
-                )}>
-                    <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-2">
-                            <ThreePointIcon className='w-5 translate-y-1 rotate-90' />
-                            <Title className='mt-0' children="Фильтры" size='sm' />
+            <form onSubmit={form.handleSubmit(() => { })}>
+                <aside
+                    className={cn(
+                        'flex w-full flex-col gap-5 rounded-2xl bg-darkness px-5 pt-5 pb-8 sm:gap-6 sm:pb-10 2xl:gap-7 2xl:p-6',
+                        'sm:w-80 2xl:w-96',
+                        className,
+                    )}
+                >
+                    <div className="flex items-center justify-between gap-3">
+                        <div className="flex min-w-0 items-center gap-2">
+                            <ThreePointIcon className="w-5 shrink-0 translate-y-1 rotate-90" />
+                            <Title size="sm" className="mt-0 truncate">Фильтры</Title>
                         </div>
-                        <HiddenButton
-                            children="Сбросить"
-                            onClick={() => clear}
-                        />
+                        <HiddenButton onClick={() => clear()} className="shrink-0">
+                            Сбросить
+                        </HiddenButton>
                     </div>
 
-                    <Search />
+                    <Search name="name" />
 
-                    <div className="flex flex-col gap-2">
-                        <div className="grid grid-cols-2 gap-3">
-                            <Select
-                                icon={<LogoIcon />}
-                                title="Статус"
-                                options={STATUS_OPTIONS}
-                                name="status"
-                            />
-                            <Select
-                                icon={<LogoIcon />}
-                                title="Тип"
-                                options={TYPE_OPTIONS}
-                                name="type"
-                            />
-                        </div>
+                    <div className="grid grid-cols-2 gap-3">
+                        <Select
+                            icon={<LogoIcon />}
+                            title="Статус"
+                            options={STATUS_OPTIONS}
+                            name="status"
+                        />
+                        <Select
+                            icon={<LogoIcon />}
+                            title="Тип"
+                            options={TYPE_OPTIONS}
+                            name="type"
+                        />
                     </div>
 
                     <Select

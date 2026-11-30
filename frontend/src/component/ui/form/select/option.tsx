@@ -5,7 +5,7 @@ interface Props {
     label: string;
     isActive: boolean;
     onClick: () => void;
-    multiple?: boolean
+    multiple?: boolean;
 }
 
 export interface optionInterface {
@@ -27,12 +27,12 @@ export const Option = React.memo(({ label, isActive, onClick, multiple = false }
                 isActive
                     ? 'text-dragon-text-primary'
                     : 'text-dragon-text-secondary hover:text-dragon-text-primary',
-                multiple && isActive && 'outline-1 outline-dragon ring-dragon-magic',
+                multiple && isActive && 'outline-1 outline-dragon ring-1 ring-dragon-magic',
                 !multiple && isActive && 'bg-dragon-magic/20',
             )}
         >
-            <span className="truncate">{label}</span>
-            {isActive && !multiple && (
+            <span className={cn('text-left', !multiple && 'truncate')}>{label}</span>
+            {isActive && (
                 <svg
                     width="14"
                     height="14"
@@ -42,6 +42,7 @@ export const Option = React.memo(({ label, isActive, onClick, multiple = false }
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    className="shrink-0"
                 >
                     <polyline points="20 6 9 17 4 12" />
                 </svg>

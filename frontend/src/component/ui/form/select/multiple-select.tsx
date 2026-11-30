@@ -23,19 +23,19 @@ export const MultipleSelect = ({
     title,
     options,
     className,
+    name,
     value: valueProp,
     defaultValue,
-    name,
     onChange,
 }: Props) => {
-    const { setValue } = useFormContext()
+    const { setValue } = useFormContext();
 
     const [innerValue, setInnerValue] = React.useState<string[]>(defaultValue ?? []);
     const values = valueProp ?? innerValue;
 
     React.useEffect(() => {
-        setValue(name, values)
-    }, [values])
+        setValue(name, values, { shouldValidate: true });
+    }, [name, values, setValue]);
 
     const [query, setQuery] = React.useState('');
 
@@ -45,15 +45,15 @@ export const MultipleSelect = ({
 
     const selectedLabel = React.useMemo(() => {
         if (values.length === 0) return '';
-        return values
-            .map((v) => options.find((o) => o.value === v)?.label ?? v)
-            .join(', ');
+        if (values.length <= 2) {
+            return values
+                .map((v) => options.find((o) => o.value === v)?.label ?? v)
+                .join(', ');
+        }
+        return `Выбрано: ${values.length}`;
     }, [values, options]);
 
-    const { filtered: filteredOptions, isEmpty } = useLocalFilter({
-        options,
-        query,
-    });
+    const { filtered: filteredOptions, isEmpty } = useLocalFilter({ options, query });
 
     const commit = (next: string[]) => {
         if (valueProp === undefined) setInnerValue(next);
@@ -69,33 +69,37 @@ export const MultipleSelect = ({
 
     const handleReset = () => {
         commit([]);
-        toggleMenu()
+        toggleMenu();
     };
 
     React.useEffect(() => {
         if (!open) setQuery('');
     }, [open]);
 
+    const isActive = values.length !== 0;
+
     return (
         <div className={cn('flex w-full flex-col gap-2', className)}>
             <div className="flex items-center gap-2 pl-2 text-dragon-magic">
                 <span className="flex h-4 w-5 items-center justify-center">{icon}</span>
-                <span className="text-[12px] font-bold">{title}</span>
+                <span className="text-[11px] font-bold sm:text-[12px] 2xl:text-[13px]">{title}</span>
             </div>
 
             <button
                 ref={triggerRef}
                 type="button"
                 onClick={toggleMenu}
+                aria-haspopup="listbox"
+                aria-expanded={open}
                 className={cn(
-                    'flex w-full items-center justify-between',
-                    'rounded-xl border border-transparent bg-dark-primary px-4 py-3',
+                    'flex w-full min-w-0 items-center justify-between gap-2',
+                    'rounded-xl border border-transparent bg-dark-primary px-3 py-2.5 sm:px-4 sm:py-3',
                     'cursor-pointer transition-colors hover:bg-dragon-magic/20',
-                    values.length != 0 && 'outline-dragon outline',
+                    isActive && 'outline-dragon outline',
                 )}
             >
-                <span className={cn("truncate text-sm font-medium", values.length != 0 && 'text-dragon')}>
-                    {selectedLabel || "-"}
+                <span className={cn('truncate text-sm font-medium', isActive && 'text-dragon')}>
+                    {selectedLabel || '-'}
                 </span>
                 <svg
                     width="14"
@@ -130,11 +134,11 @@ export const MultipleSelect = ({
                                 : 'scale-95 opacity-0 -translate-y-1',
                         )}
                     >
-                        <div className="py-1 pb-2">
+                        <div className="pb-2">
                             <ControlledSearch setValue={setQuery} value={query} />
                         </div>
 
-                        <div className="flex flex-row flex-wrap gap-2">
+                        <div className="flex max-h-[40vh] flex-row flex-wrap gap-2 overflow-y-auto">
                             {!isEmpty ? (
                                 filteredOptions.map((opt) => (
                                     <Option
@@ -154,10 +158,11 @@ export const MultipleSelect = ({
 
                         <div className="mt-2 w-fit py-1 pt-2">
                             <HiddenButton
-                                children="Сбросить"
                                 onClick={handleReset}
-                                className='w-full rounded-lg px-3 py-2 text-sm font-medium transition-colors'
-                            />
+                                className="w-full rounded-lg px-3 py-2 text-sm font-medium transition-colors"
+                            >
+                                Сбросить
+                            </HiddenButton>
                         </div>
                     </div>
                 </Portal>

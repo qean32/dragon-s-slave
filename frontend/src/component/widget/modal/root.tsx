@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '@/lib/func';
 import type { ModalComponent } from '@/model';
@@ -13,6 +13,8 @@ interface Props {
     isTop: boolean;
     onClose: () => void;
 }
+
+const CLOSE_DURATION = 200;
 
 export const Root = ({ entry, isTop, onClose }: Props) => {
     const { Component, props } = entry;
@@ -35,6 +37,14 @@ export const Root = ({ entry, isTop, onClose }: Props) => {
         };
     }, []);
 
+    const closeWithAnimation = useCallback(() => {
+        setState(stateModal.closed);
+        setTimeout(() => {
+            onClose();
+            (triggerRef.current as HTMLElement)?.focus?.();
+        }, CLOSE_DURATION);
+    }, [onClose]);
+
     useEffect(() => {
         if (!isTop) return;
         const onKey = (e: KeyboardEvent) => {
@@ -42,7 +52,7 @@ export const Root = ({ entry, isTop, onClose }: Props) => {
         };
         document.addEventListener('keydown', onKey);
         return () => document.removeEventListener('keydown', onKey);
-    }, [isTop]);
+    }, [isTop, closeWithAnimation]);
 
     useEffect(() => {
         if (!isTop || !contentRef.current) return;
@@ -76,23 +86,15 @@ export const Root = ({ entry, isTop, onClose }: Props) => {
         return () => document.removeEventListener('keydown', onTab);
     }, [isTop]);
 
-    const closeWithAnimation = () => {
-        setState(stateModal.closed);
-        setTimeout(() => {
-            onClose();
-            (triggerRef.current as HTMLElement)?.focus?.();
-        }, 180);
-    };
-
     return createPortal(
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4"
             data-state={state}
             role="presentation"
         >
             <div
                 className={cn(
-                    'absolute inset-0 bg-black/80 transition-all duration-300 ease-out',
+                    'absolute inset-0 bg-black/80 transition-opacity duration-300 ease-out',
                     state === stateModal.open ? 'opacity-100' : 'opacity-0',
                     !isTop && 'pointer-events-none'
                 )}
@@ -104,16 +106,16 @@ export const Root = ({ entry, isTop, onClose }: Props) => {
                 role="dialog"
                 aria-modal="true"
                 className={cn(
-                    'relative z-10 w-full max-w-md rounded-lg bg-dark p-6 shadow-2xl',
+                    'relative z-10 flex w-full max-w-md flex-col rounded-lg bg-dark p-4 shadow-2xl sm:p-6',
+                    'max-h-[calc(100dvh-2rem)] overflow-y-auto',
                     'transition-all duration-300',
                     state === stateModal.open
                         ? 'opacity-100 translate-y-0 scale-100'
                         : 'opacity-0 translate-y-3 scale-95',
-                    !isTop && 'pointer-events-none opacity-50'
+                    !isTop && 'pointer-events-none opacity-50',
+                    '2xl:max-w-lg 2xl:p-8',
                 )}
-                style={{
-                    transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                }}
+                style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
                 onClick={(e) => e.stopPropagation()}
             >
                 <Component {...props} onClose={closeWithAnimation} />

@@ -11,6 +11,7 @@ export const HiddenButton = ({ children, className, ...rest }: Props) => (
         {...rest}
         className={cn(
             'text-sm text-dragon transition-colors cursor-pointer',
+            'hover:text-dragon-light disabled:opacity-50 disabled:cursor-not-allowed',
             className,
         )}
     >

@@ -22,7 +22,6 @@ export const MainLoader: React.FC<Props> = ({
 
     React.useEffect(() => {
         if (infinity) return;
-
         const timer = setTimeout(off, duration);
         return () => clearTimeout(timer);
     }, [off, duration, infinity]);
@@ -30,16 +29,19 @@ export const MainLoader: React.FC<Props> = ({
     return (
         <Portal>
             <div
+                role="status"
+                aria-live="polite"
                 className={cn(
-                    'fixed inset-0 flex flex-col gap-7',
-                    'bg-darkness backdrop-blur-sm z-10',
-                    'flex justify-center items-center',
+                    'fixed inset-0 z-100 flex flex-col items-center justify-center gap-7',
+                    'bg-darkness/90',
                     'transition-opacity duration-300',
                     !boolean && 'pointer-events-none opacity-0',
                 )}
             >
                 <Logo size="icon-2xl" />
-                <p className="max-w-1/3 text-center text-md">{phrase}</p>
+                <p className="max-w-[min(33%,20rem)] text-center text-base text-dragon-text-primary">
+                    {phrase}
+                </p>
             </div>
         </Portal>
     );

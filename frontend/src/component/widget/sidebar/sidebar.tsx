@@ -19,7 +19,7 @@ export const Sidebar = ({ className }: Props) => {
         <aside
             className={cn(
                 'fixed left-0 top-0 z-40 flex h-dvh w-16 flex-col items-center',
-                'gap-2 bg-darkness px-2 py-4 backdrop-blur-sm',
+                'gap-2 bg-darkness px-2 py-4',
                 className,
             )}
         >
@@ -27,7 +27,10 @@ export const Sidebar = ({ className }: Props) => {
                 <Logo size="icon-md" />
             </div>
 
-            <nav className="flex flex-1 flex-col items-center gap-2" aria-label="Основная навигация">
+            <nav
+                className="flex min-h-0 w-full flex-1 flex-col items-center gap-2 scrollbar-none"
+                aria-label="Основная навигация"
+            >
                 <SidebarItem
                     icon={<HomeIcon />}
                     label="Главная"
@@ -40,7 +43,9 @@ export const Sidebar = ({ className }: Props) => {
                     onClick={() => navigate('/catalog')}
                     active={isActive('/catalog')}
                 />
-                _
+
+                -
+
                 <SidebarItem
                     icon={<CommunityIcon />}
                     label="auth"
@@ -53,12 +58,14 @@ export const Sidebar = ({ className }: Props) => {
                     onClick={() => navigate('/test')}
                     active={isActive('/test')}
                 />
-                _
+
+                -
+
                 <SidebarItem
                     icon={<PersonIcon />}
                     label="персонаж"
-                    onClick={() => navigate('character/1')}
-                    active={isActive('character/1')}
+                    onClick={() => navigate('/character/1')}
+                    active={isActive('/character/1')}
                 />
                 <SidebarItem
                     icon={<ForgeIcon />}
@@ -72,28 +79,9 @@ export const Sidebar = ({ className }: Props) => {
                     onClick={() => navigate('/create-map')}
                     active={isActive('/create-map')}
                 />
-                {/* _
-                <SidebarItem
-                    icon={<PersonIcon />}
-                    label="персонаж"
-                    onClick={() => navigate('/character')}
-                    active={isActive('/character')}
-                />
-                <SidebarItem
-                    icon={<ForgeIcon />}
-                    label="предмет"
-                    onClick={() => navigate('/item')}
-                    active={isActive('/item')}
-                />
-                <SidebarItem
-                    icon={<MapIcon />}
-                    label="карта"
-                    onClick={() => navigate('/map')}
-                    active={isActive('/map')}
-                /> */}
             </nav>
 
-            <div className="flex flex-col items-center gap-2">
+            <div className="flex shrink-0 flex-col items-center gap-2">
                 <SidebarItem
                     icon={<LogoIcon />}
                     label="Настройки"

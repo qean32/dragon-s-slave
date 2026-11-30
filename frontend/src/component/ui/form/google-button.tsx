@@ -35,10 +35,11 @@ export const GoogleButton = ({
             type="button"
             disabled={disabled || loading}
             aria-label={label.idle}
+            aria-busy={loading}
             className={cn(
-                'relative inline-flex items-center justify-center gap-3',
-                'rounded-md border border-[#dadce0] px-6 py-2.5',
-                'text-sm font-medium text-[#3c4043]',
+                'relative inline-flex min-w-0 items-center justify-center gap-2 sm:gap-3',
+                'rounded-md border border-[#dadce0] px-4 py-2.5 sm:px-6',
+                'text-[13px] font-medium text-[#3c4043] sm:text-sm',
                 'cursor-pointer select-none transition-colors duration-200',
                 'hover:shadow-sm mt-1',
                 'disabled:opacity-45 disabled:cursor-not-allowed',
@@ -48,11 +49,11 @@ export const GoogleButton = ({
             {...rest}
         >
             {loading ? (
-                <span className="h-3.5 w-3.5 animate-dragon-spin rounded-full border-2 border-[#4285F4] border-t-transparent" />
+                <span className="h-3.5 w-3.5 shrink-0 animate-dragon-spin rounded-full border-2 border-[#4285F4] border-t-transparent" />
             ) : (
                 <GoogleIcon />
             )}
-            <span>{loading ? label.loading : label.idle}</span>
+            <span className="truncate">{loading ? label.loading : label.idle}</span>
         </button>
     );
 };

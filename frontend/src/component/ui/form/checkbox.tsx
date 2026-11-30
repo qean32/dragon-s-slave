@@ -1,27 +1,36 @@
-import { cn } from "@/lib/func"
-import React, { useCallback, useId } from "react"
+import { cn } from '@/lib/func';
+import React, { useId } from 'react';
 
-interface CheckboxProps extends React.ComponentProps<"input"> {
-    title: string
-    className?: string
+interface CheckboxProps extends React.ComponentProps<'input'> {
+    title: string;
+    className?: string;
 }
 
-export const Checkbox: React.FC<CheckboxProps> = ({ title, className, ...rest }: CheckboxProps) => {
-    const id = useId()
-    const ref = React.useRef<null | HTMLButtonElement>(null)
-    const checkHandler = useCallback(() => {
-        if (ref.current) {
-            ref.current.disabled = !ref.current.disabled
-        }
-    }, [])
+export const Checkbox: React.FC<CheckboxProps> = ({
+    title,
+    className,
+    id: idProp,
+    disabled,
+    ...rest
+}) => {
+    const id = useId();
 
     return (
-        <div className={cn('cursor-pointer flex gap-2', className)} onChange={checkHandler}>
-            <input hidden className="checkbox-pop" type="checkbox" id={id} {...rest} />
-            <label htmlFor={id} className='text-[11px] flex gap-5 text-justify'>
-                {title}
-                <span className='checkbox-pop-label-span pt-0.5'></span>
+        <div className={cn('flex cursor-pointer items-start gap-2', disabled && 'cursor-not-allowed opacity-50', className)}>
+            <input
+                id={id}
+                type="checkbox"
+                className="checkbox-pop peer sr-only"
+                disabled={disabled}
+                {...rest}
+            />
+            <label
+                htmlFor={id}
+                className="flex cursor-pointer select-none items-start gap-2 text-[11px] text-justify sm:text-xs 2xl:text-sm"
+            >
+                <span className="checkbox-pop-label-span mt-0.5 shrink-0" />
+                <span className="min-w-0 flex-1">{title}</span>
             </label>
         </div>
     );
-}
+};
