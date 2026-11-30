@@ -6,3 +6,6 @@ export * from './bread-crumb'
 export * from './tag'
 export * from './rating-badge'
 export * from './image-gallery'
+export * from './slider'
+export * from './gallery-card'
+

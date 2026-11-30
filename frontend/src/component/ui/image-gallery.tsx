@@ -11,8 +11,7 @@ export const ImageGallery = ({ images, className }: Props) => {
 
     return (
         <div className={cn('flex flex-col gap-3', className)}>
-            {/* Главное изображение */}
-            <div className="relative aspect-2/3 w-full overflow-hidden rounded-2xl border-smoke-border bg-dark-card">
+            <div className="relative aspect-3/4 w-full max-h-[60vh] overflow-hidden rounded-2xl border border-smoke-border bg-dark-card sm:aspect-2/3 lg:max-h-[70vh] 2xl:max-h-140">
                 <img
                     src={images[activeIdx]}
                     alt="Character"
@@ -20,15 +19,14 @@ export const ImageGallery = ({ images, className }: Props) => {
                 />
             </div>
 
-            {/* Миниатюры */}
             {images.length > 1 && (
-                <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-smoke-border">
+                <div className="flex gap-2 overflow-x-auto pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-width:none">
                     {images.map((img, idx) => (
                         <button
                             key={idx}
                             onClick={() => setActiveIdx(idx)}
                             className={cn(
-                                'relative h-16 w-12 shrink-0 overflow-hidden rounded-md border-2 transition-colors',
+                                'relative h-14 w-10 shrink-0 overflow-hidden rounded-md border-2 transition-colors sm:h-16 sm:w-12',
                                 activeIdx === idx ? 'border-magic' : 'border-transparent opacity-60 hover:opacity-100',
                             )}
                         >

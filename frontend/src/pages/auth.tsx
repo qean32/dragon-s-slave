@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LoginForm, RegisterForm } from '@/component/widget';
+import { LoginForm, RegistrationForm } from '@/component/widget';
 import { Title } from '@/component/ui/title';
 import { cn } from '@/lib/func';
 
@@ -44,7 +44,7 @@ export const Auth = () => {
                             <Title size="md">Регистрация</Title>
                             <p className="text-sm text-dragon-text-muted">Создайте аккаунт, чтобы начать</p>
                         </header>
-                        <RegisterForm onSwitch={() => setMode('login')} />
+                        <RegistrationForm onSwitch={() => setMode('login')} />
                     </section>
                 </div>
             </div>

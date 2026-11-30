@@ -1,25 +1,19 @@
-import { Card, Breadcrumbs } from '@/component/ui';
+import { Card, BreadCrumbs } from '@/component/ui';
 import { Title } from '@/component/ui/title';
 import { FilterCatalog } from '@/component/widget';
 
 const MOCK_ANIME = [
-    { imageSrc: 'https://i.pinimg.com/736x/21/9b/06/219b0629b165deda8510c01bc2ec3f4a.jpg', title: 'Тетрадь смерти', rating: 8.6, votesCount: 178577, meta: { year: 2006, status: 'released', episodes: '1' }, genres: ['ТВ Сериал'] },
-    { imageSrc: 'https://i.pinimg.com/736x/21/9b/06/219b0629b165deda8510c01bc2ec3f4a.jpg', title: 'Атака титанов', rating: 8.6, votesCount: 163844, meta: { year: 2013, status: 'released', episodes: '1' }, genres: ['ТВ Сериал'] },
-    { imageSrc: 'https://i.pinimg.com/736x/21/9b/06/219b0629b165deda8510c01bc2ec3f4a.jpg', title: 'Твоё имя', rating: 8.8, votesCount: 147202, meta: { year: 2016, status: 'released' }, genres: ['Фильм'] },
-    { imageSrc: 'https://i.pinimg.com/736x/21/9b/06/219b0629b165deda8510c01bc2ec3f4a.jpg', title: 'Ванпанчмен', rating: 8.5, votesCount: 145017, meta: { year: 2015, status: 'released', episodes: '1' }, genres: ['ТВ Сериал'] },
-    { imageSrc: 'https://i.pinimg.com/736x/21/9b/06/219b0629b165deda8510c01bc2ec3f4a.jpg', title: 'Токийский гуль', rating: 7.8, votesCount: 144039, meta: { year: 2014, status: 'released', episodes: '2' }, genres: ['ТВ Сериал'] },
-    { imageSrc: 'https://i.pinimg.com/736x/21/9b/06/219b0629b165deda8510c01bc2ec3f4a.jpg', title: 'Форма голоса', rating: 8.9, votesCount: 133837, meta: { year: 2016, status: 'released' }, genres: ['Фильм'] },
-    { imageSrc: 'https://i.pinimg.com/736x/21/9b/06/219b0629b165deda8510c01bc2ec3f4a.jpg', title: 'Мастера Меча Онлайн', rating: 7.2, votesCount: 129545, meta: { year: 2012, status: 'released', episodes: '1' }, genres: ['ТВ Сериал'] },
-    { imageSrc: 'https://i.pinimg.com/736x/21/9b/06/219b0629b165deda8510c01bc2ec3f4a.jpg', title: 'Клинок, рассекающий демонов', rating: 8.4, votesCount: 129504, meta: { year: 2019, status: 'released', episodes: '1' }, genres: ['ТВ Сериал'] },
-    { imageSrc: 'https://i.pinimg.com/736x/21/9b/06/219b0629b165deda8510c01bc2ec3f4a.jpg', title: 'Бездомный Бог', rating: 7.9, votesCount: 127764, meta: { year: 2014, status: 'released', episodes: '1' }, genres: ['ТВ Сериал'] },
-    { imageSrc: 'https://i.pinimg.com/736x/21/9b/06/219b0629b165deda8510c01bc2ec3f4a.jpg', title: 'Унесённые призраками', rating: 8.8, votesCount: 121579, meta: { year: 2001, status: 'released' }, genres: ['Фильм'] },
-];
+    { id: 1, title: 'Убийца Гоблинов', type: 'TV Сериал', year: '2018', image: 'https://shikimori.io/uploads/poster/animes/35608/main-2b75c5b4b3f3f3f4b4f5f6f7f8f9f0f1.webp' },
+    { id: 2, title: 'Убийца Гоблинов: Корона меча', type: 'Фильм', year: '2020', image: 'https://shikimori.io/uploads/poster/animes/40787/main-8c7f91c1d11f577ea1342662a58317e1.webp' },
+    { id: 3, title: 'Убийца Гоблинов 2', type: 'TV Сериал', year: '2024', image: 'https://shikimori.io/uploads/poster/animes/52456/main-2b75c5b4b3f3f3f4b4f5f6f7f8f9f0f1.webp' },
+    { id: 4, title: 'Убийца Гоблинов: Приключение', type: 'OVA', year: '2022', image: 'https://shikimori.io/uploads/poster/animes/48900/main-8c7f91c1d11f577ea1342662a58317e1.webp' },
+]
 
 export const Catalog = () => {
     return (
         <div className="min-h-screen bg-dark text-text-primary">
             <div className="mx-auto flex max-w-[1600px] flex-col gap-8 px-6 py-10 lg:px-12">
-                <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Каталог аниме' }]} />
+                <BreadCrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Каталог аниме' }]} />
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div className="flex items-center gap-3">

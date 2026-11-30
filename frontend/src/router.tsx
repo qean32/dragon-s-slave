@@ -19,6 +19,7 @@ export const Router = () => {
                 <Route element={<page.Item />} path="/item/:id" />
                 <Route element={<page.Map />} path="/map/:id" />
                 <Route element={<page.Map />} path="/entity/:id" />
+                <Route element={<page.Profile />} path="/profile/:id" />
 
                 <Route element={<ProtectedRouteAuth><page.CreateCharacter /></ProtectedRouteAuth>} path="/create-character" />
                 <Route element={<ProtectedRouteAuth><page.CreateMap /></ProtectedRouteAuth>} path="/create-map" />
