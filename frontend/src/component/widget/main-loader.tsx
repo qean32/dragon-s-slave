@@ -2,7 +2,7 @@ import React from 'react';
 import { cn, getBetweenNumber } from '@/lib/func';
 import { Logo } from '@/component/ui';
 import { useBoolean } from '@/lib/hook';
-import { tip } from '@/config';
+import { tip } from '@/config/mock';
 import { Portal } from '@/component/core';
 
 interface Props {

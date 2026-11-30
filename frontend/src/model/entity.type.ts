@@ -1,9 +1,8 @@
-import { idType } from "./core";
+import { idType, MediaType } from "./core";
 
 export type entityType = {
     tags: string[],
     name: string,
     description: string,
-    label: string,
     gallery: string[]
-} & idType
+} & idType & MediaType;

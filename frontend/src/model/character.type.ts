@@ -1,10 +1,11 @@
-import { idType } from "./core";
+import { idType, MediaType } from "./core";
+import { entityType } from "./entity.type";
 
 export type characterType = {
     tags: string[],
     name: string,
+    otherNames: string[],
     description: string,
-    label: string,
     gallery: string[],
-    entity: string
-} & idType
+    entity: entityType,
+} & idType & MediaType;
