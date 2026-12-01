@@ -33,7 +33,7 @@ export const ENTITY_OPTIONS = [
     { value: '3', label: 'Убийца Гоблинов 2' },
 ];
 
-export const CharacterForm = ({ defaultValues, onSuccess, onCancel, className }: Props) => {
+export const CharacterForm = ({ onSuccess, className }: Props) => {
     const { form, submitHandler } = useMyForm<characterFormSchema>(
         characterSchema,
         (data) => onSuccess?.(data),
@@ -48,13 +48,16 @@ export const CharacterForm = ({ defaultValues, onSuccess, onCancel, className }:
 
                     <div className="flex items-start gap-5">
                         <CropImgInput
-                            aspect={2/2}
+                            aspect={4 / 5}
                             name="label"
-                            labelClass="w-40 sm:w-40"
+                            labelClass="w-50 sm:w-58 bg-dark"
                         />
 
                         <div className="flex min-w-0 flex-1 flex-col gap-4">
-                            <TextInput name="name" title="Имя персонажа" placeholder="..." />
+                            <div className="flex flex-col">
+                                <TextInput name="name" title="Имя персонажа" placeholder="..." />
+                                <TextInput name="name" title="Прочие имена" placeholder="..." />
+                            </div>
                             <MultipleSelect
                                 name="tags"
                                 options={STATUS_OPTIONS}
@@ -75,16 +78,7 @@ export const CharacterForm = ({ defaultValues, onSuccess, onCancel, className }:
                     <TextArea name="description" title="" />
                 </section>
 
-                <div className="flex justify-end gap-3">
-                    {onCancel && (
-                        <Button type="button" variant="ghost" onClick={onCancel}>
-                            Отмена
-                        </Button>
-                    )}
-                    <Button type="submit" variant="secondary">
-                        Создать персонажа
-                    </Button>
-                </div>
+                <Button type="submit" variant="secondary">Создать персонажа</Button>
             </form>
         </FormProvider>
     );

@@ -14,7 +14,7 @@ export const tip = [
 ]
 
 export const entityMock: entityType = {
-    label: "",
+    label: "https://i.pinimg.com/736x/a2/24/06/a22406fdec0223f8795496b53dfed41f.jpg",
     kind: 'entity',
     id: 1,
     name: 'Убийца Гоблинов',
@@ -31,7 +31,7 @@ export const entityMock: entityType = {
 };
 
 export const characterMock: characterType = {
-    label: "",
+    label: "https://i.pinimg.com/736x/a2/24/06/a22406fdec0223f8795496b53dfed41f.jpg",
     kind: 'character',
     id: 1,
     name: 'Дворф-шаман',
@@ -67,7 +67,7 @@ export const characterMock: characterType = {
 };
 
 export const itemMock: itemType = {
-    label: "",
+    label: "https://i.pinimg.com/736x/a2/24/06/a22406fdec0223f8795496b53dfed41f.jpg",
     kind: 'item',
     id: 1,
     name: 'Меч Убийцы Гоблинов',
@@ -85,7 +85,7 @@ export const itemMock: itemType = {
 };
 
 export const mapMock: mapType = {
-    label: "",
+    label: "https://i.pinimg.com/736x/a2/24/06/a22406fdec0223f8795496b53dfed41f.jpg",
     kind: 'map',
     id: 1,
     name: 'Пещера гоблинов',
@@ -103,7 +103,7 @@ export const mapMock: mapType = {
 };
 
 export const mechanicsMock: mechanicsType = {
-    label: "",
+    label: "https://i.pinimg.com/736x/a2/24/06/a22406fdec0223f8795496b53dfed41f.jpg",
     kind: 'mechanics',
     id: 1,
     gallery: [

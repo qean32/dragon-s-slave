@@ -69,3 +69,9 @@
         padding-left: 50px;
     }
 }
+
+.icon-btn-container {
+    &:hover>* {
+        fill: var(--color-dragon) !important;
+    }
+}

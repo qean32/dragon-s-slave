@@ -20,7 +20,7 @@ export const Character = ({ character = characterMock }: Props) => {
             ]}
         >
             <div className="grid grid-cols-1 gap-6 min-[900px]:grid-cols-[260px_1fr] min-[900px]:gap-8 2xl:grid-cols-[320px_1fr] 2xl:gap-10">
-                <Left entityId={character.id} images={character.gallery} />
+                <Left entityId={character.id} images={[character.label, ...character.gallery]} />
 
                 <div className="flex min-w-0 flex-col gap-6">
                     <Header data={character} />

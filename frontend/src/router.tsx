@@ -14,6 +14,7 @@ export const Router = () => {
                 <Route element={<page.Auth />} path="/auth" />
                 <Route element={<page.Test />} path="/test" />
                 <Route element={<page.Catalog />} path="/catalog" />
+                <Route element={<page.Hub />} path="/create" />
 
                 <Route element={<page.Profile />} path="/profile/:id" />
 

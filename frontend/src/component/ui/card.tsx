@@ -48,18 +48,18 @@ export const Card = ({ data, variant = 'grid', className }: Props) => {
                         className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                     />
                 ) : (
-                    <div className="flex h-full w-full items-center justify-center text-sm text-smoke-muted">
+                    <div className="flex h-full w-full items-center justify-center text-sm text-smoke-muted bg-dark-primary">
                         Нет изображения
                     </div>
                 )}
             </div>
 
-            <div className="flex min-h-14 flex-col">
-                <h3 className="line-clamp-2 text-sm font-medium leading-tight text-smoke transition-colors group-hover:text-magic-light md:text-base">
+            <div className="flex min-h-14 flex-col items-center">
+                <h3 className="line-clamp-2 text-sm font-medium leading-tight text-smoke transition-colors group-hover:text-magic-light">
                     {title}
                 </h3>
                 {subtitle && (
-                    <p className="mt-1 line-clamp-1 text-xs text-smoke-muted md:text-sm">
+                    <p className="mt-1 line-clamp-1 text-xs text-smoke-muted">
                         {subtitle}
                     </p>
                 )}
@@ -86,7 +86,7 @@ function mapEntity(data: relatedType): {
         case 'map':
             return {
                 title: data.name,
-                subtitle: undefined,
+                subtitle: data.kind,
                 image: data.label ?? data.gallery[0] ?? SPARE,
             };
         default: {

@@ -2,7 +2,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Logo } from '@/component/ui';
 import { cn } from '@/lib/func';
 import { SidebarItem } from './sidebar-item';
-import { BookIcon, CommunityIcon, HomeIcon, LogoIcon, PersonIcon } from '@/assets/icon';
+import { BookIcon, CommunityIcon, ForgeIcon, HomeIcon, LogoIcon } from '@/assets/icon';
 import { useBack } from '@/lib/hook';
 
 interface Props {
@@ -59,6 +59,12 @@ export const Sidebar = ({ className }: Props) => {
                     active={isActive('/')}
                 />
                 <SidebarItem
+                    icon={<ForgeIcon />}
+                    label="Создать"
+                    onClick={() => navigate('/create')}
+                    active={isActive('/create')}
+                />
+                <SidebarItem
                     icon={<BookIcon />}
                     label="Каталог"
                     onClick={() => navigate('/catalog')}
@@ -78,37 +84,6 @@ export const Sidebar = ({ className }: Props) => {
                     label="test"
                     onClick={() => navigate('/test')}
                     active={isActive('/test')}
-                />
-                -
-                <SidebarItem
-                    icon={<PersonIcon />}
-                    label="персонаж"
-                    onClick={() => navigate('/create-character')}
-                    active={isActive('/create-character')}
-                />
-                <SidebarItem
-                    icon={<PersonIcon />}
-                    label="сущесвто"
-                    onClick={() => navigate('/create-entity')}
-                    active={isActive('/create-entity')}
-                />
-                <SidebarItem
-                    icon={<PersonIcon />}
-                    label="карта"
-                    onClick={() => navigate('/create-map')}
-                    active={isActive('/create-map')}
-                />
-                <SidebarItem
-                    icon={<PersonIcon />}
-                    label="обьект"
-                    onClick={() => navigate('/create-item')}
-                    active={isActive('/create-item')}
-                />
-                <SidebarItem
-                    icon={<PersonIcon />}
-                    label="механика"
-                    onClick={() => navigate('/create-mechanics')}
-                    active={isActive('/create-mechanics')}
                 />
             </nav>
 
