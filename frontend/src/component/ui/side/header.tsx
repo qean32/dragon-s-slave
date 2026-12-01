@@ -40,13 +40,8 @@ function mapHeader(data: relatedType): {
         }
         case 'entity':
         case 'item':
-        case 'map':
-            return {
-                name: data.name,
-                subtitle: undefined,
-                extra: undefined,
-            };
         case 'mechanics':
+        case 'map':
             return {
                 name: data.name,
                 subtitle: undefined,

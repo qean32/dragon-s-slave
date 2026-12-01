@@ -20,4 +20,5 @@ export type MediaType = {
     votes: number,
     author: string,
     related: relatedListType
+    label: string
 }

@@ -79,38 +79,36 @@ export const Sidebar = ({ className }: Props) => {
                     onClick={() => navigate('/test')}
                     active={isActive('/test')}
                 />
-
                 -
-
                 <SidebarItem
                     icon={<PersonIcon />}
                     label="персонаж"
-                    onClick={() => navigate('/character/1')}
-                    active={isActive('/character/1')}
+                    onClick={() => navigate('/create-character')}
+                    active={isActive('/create-character')}
                 />
                 <SidebarItem
                     icon={<PersonIcon />}
                     label="сущесвто"
-                    onClick={() => navigate('/entity/1')}
-                    active={isActive('/entity/1')}
+                    onClick={() => navigate('/create-entity')}
+                    active={isActive('/create-entity')}
                 />
                 <SidebarItem
                     icon={<PersonIcon />}
                     label="карта"
-                    onClick={() => navigate('/map/1')}
-                    active={isActive('/map/1')}
+                    onClick={() => navigate('/create-map')}
+                    active={isActive('/create-map')}
                 />
                 <SidebarItem
                     icon={<PersonIcon />}
                     label="обьект"
-                    onClick={() => navigate('/item/1')}
-                    active={isActive('/item/1')}
+                    onClick={() => navigate('/create-item')}
+                    active={isActive('/create-item')}
                 />
                 <SidebarItem
                     icon={<PersonIcon />}
                     label="механика"
-                    onClick={() => navigate('/mechanics/1')}
-                    active={isActive('/mechanics/1')}
+                    onClick={() => navigate('/create-mechanics')}
+                    active={isActive('/create-mechanics')}
                 />
             </nav>
 

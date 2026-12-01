@@ -1,6 +1,5 @@
 import * as React from 'react';
-import { useFormContext } from 'react-hook-form';
-import { blobFile } from '@/lib/func';
+import { useFormContext, useWatch } from 'react-hook-form';
 
 interface Options {
     name: string;
@@ -8,38 +7,40 @@ interface Options {
 }
 
 export const useGallery = ({ name, max = 20 }: Options) => {
-    const { formState: { errors }, watch, setValue } = useFormContext();
+    const { formState: { errors }, control, setValue } = useFormContext();
 
-    const images = (watch(name) as string[] | undefined) ?? [];
+    const watched = useWatch({ control, name }) as File[] | undefined;
+    const files = React.useMemo(() => watched ?? [], [watched]);
+
     const inputRef = React.useRef<HTMLInputElement>(null);
 
     const [dragOver, setDragOver] = React.useState(false);
-    const [reading, setReading] = React.useState(false);
-    const [removing, setRemoving] = React.useState<Set<string>>(new Set());
+    const [removing, setRemoving] = React.useState<Set<number>>(new Set());
+    const [previews, setPreviews] = React.useState<string[]>([]);
 
     const error = errors[name]?.message as string | undefined;
 
-    const addImages = React.useCallback(
-        async (files: FileList | File[]) => {
-            const list = Array.from(files).filter((f) => f.type.startsWith('image/'));
-            if (!list.length) return;
+    React.useEffect(() => {
+        const urls = files.map((f) => URL.createObjectURL(f));
+        setPreviews(urls);
+        return () => urls.forEach((u) => URL.revokeObjectURL(u));
+    }, [files]);
 
-            const remaining = max - images.length;
-            const toAdd = list.slice(0, Math.max(0, remaining));
+    const addImages = React.useCallback(
+        (list: FileList | File[]) => {
+            const arr = Array.from(list).filter((f) => f.type.startsWith('image/'));
+            if (!arr.length) return;
+
+            const remaining = max - files.length;
+            const toAdd = arr.slice(0, Math.max(0, remaining));
             if (!toAdd.length) return;
 
-            setReading(true);
-            try {
-                const dataUrls = await Promise.all(toAdd.map(blobFile));
-                setValue(name, [...images, ...dataUrls], {
-                    shouldValidate: true,
-                    shouldDirty: true,
-                });
-            } finally {
-                setReading(false);
-            }
+            setValue(name, [...files, ...toAdd], {
+                shouldValidate: true,
+                shouldDirty: true,
+            });
         },
-        [images, max, name, setValue],
+        [files, max, name, setValue],
     );
 
     const handleFiles = React.useCallback(
@@ -60,30 +61,30 @@ export const useGallery = ({ name, max = 20 }: Options) => {
     );
 
     const remove = React.useCallback(
-        (url: string) => {
-            setRemoving((prev) => new Set(prev).add(url));
+        (idx: number) => {
+            setRemoving((prev) => new Set(prev).add(idx));
             window.setTimeout(() => {
                 setValue(
                     name,
-                    images.filter((i) => i !== url),
+                    files.filter((_, i) => i !== idx),
                     { shouldValidate: true, shouldDirty: true },
                 );
                 setRemoving((prev) => {
                     const next = new Set(prev);
-                    next.delete(url);
+                    next.delete(idx);
                     return next;
                 });
             }, 200);
         },
-        [images, name, setValue],
+        [files, name, setValue],
     );
 
     return {
-        images,
+        files,
+        previews,
         error,
         inputRef,
         dragOver,
-        reading,
         removing,
         max,
         setDragOver,

@@ -33,10 +33,10 @@ export const TextInput: React.FC<Props> = ({ className, title, name, id: idProp,
                 aria-invalid={!!textError}
                 aria-describedby={textError ? `${id}-error` : undefined}
                 className={cn(
-                    'w-full rounded-md px-3 py-1.5 text-sm outline-1 transition-colors',
+                    'w-full rounded-md px-3 py-2 text-sm outline-1 transition-colors',
                     textError
                         ? 'outline-dragon'
-                        : 'outline-platinum focus:outline-dragon',
+                        : 'outline-platinum/50 focus:outline-dragon',
                 )}
             />
 

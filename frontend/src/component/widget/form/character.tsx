@@ -1,5 +1,7 @@
 import {
     Button,
+    CropImgInput,
+    FormSectionTitle,
     GalleryInput,
     MultipleSelect,
     TextArea,
@@ -9,6 +11,7 @@ import { useMyForm } from '@/lib/hook';
 import { characterFormSchema, characterSchema } from '@/model';
 import { FormProvider } from 'react-hook-form';
 import { cn } from '@/lib/func';
+import { LogoIcon } from '@/assets/icon';
 
 interface Props {
     defaultValues?: Partial<characterFormSchema>;
@@ -30,7 +33,7 @@ export const ENTITY_OPTIONS = [
     { value: '3', label: 'Убийца Гоблинов 2' },
 ];
 
-export const CharacterForm = ({ onSuccess, onCancel, className }: Props) => {
+export const CharacterForm = ({ defaultValues, onSuccess, onCancel, className }: Props) => {
     const { form, submitHandler } = useMyForm<characterFormSchema>(
         characterSchema,
         (data) => onSuccess?.(data),
@@ -39,45 +42,46 @@ export const CharacterForm = ({ onSuccess, onCancel, className }: Props) => {
 
     return (
         <FormProvider {...form}>
-            <form
-                onSubmit={submitHandler}
-                className={cn('flex flex-col gap-6', className)}
-                noValidate
-            >
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                    <TextInput
-                        name="name"
-                        title="Имя персонажа"
-                        placeholder="Например, Дворф-шаман"
-                    />
-                    <TextInput
-                        name="entity"
-                        title="Сущность"
-                        placeholder="К какой сущности относится"
-                    />
-                </div>
+            <form onSubmit={submitHandler} className={cn('flex flex-col gap-8', className)} noValidate>
+                <section className="flex flex-col gap-4">
+                    <FormSectionTitle>Основное</FormSectionTitle>
 
-                <MultipleSelect
-                    name="tags"
-                    options={STATUS_OPTIONS}
-                    icon={<></>}
-                    title="Теги"
-                />
+                    <div className="flex items-start gap-5">
+                        <CropImgInput
+                            aspect={2/2}
+                            name="label"
+                            labelClass="w-40 sm:w-40"
+                        />
 
-                <TextArea
-                    name="description"
-                    title="Описание"
-                />
+                        <div className="flex min-w-0 flex-1 flex-col gap-4">
+                            <TextInput name="name" title="Имя персонажа" placeholder="..." />
+                            <MultipleSelect
+                                name="tags"
+                                options={STATUS_OPTIONS}
+                                icon={<LogoIcon />}
+                                title="Теги"
+                            />
+                        </div>
+                    </div>
+                </section>
 
-                <GalleryInput name="gallery" title="Галерея персонажа" max={10} />
+                <section className="flex flex-col gap-4">
+                    <FormSectionTitle>Галерея</FormSectionTitle>
+                    <GalleryInput name="gallery" title="" max={10} />
+                </section>
 
-                <div className="flex flex-wrap justify-end gap-3 border-t border-smoke-border pt-5">
+                <section className="flex flex-col gap-4">
+                    <FormSectionTitle>Описание</FormSectionTitle>
+                    <TextArea name="description" title="" />
+                </section>
+
+                <div className="flex justify-end gap-3">
                     {onCancel && (
                         <Button type="button" variant="ghost" onClick={onCancel}>
                             Отмена
                         </Button>
                     )}
-                    <Button type="submit" variant="primary">
+                    <Button type="submit" variant="secondary">
                         Создать персонажа
                     </Button>
                 </div>

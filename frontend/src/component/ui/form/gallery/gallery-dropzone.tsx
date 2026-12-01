@@ -41,7 +41,7 @@ export const GalleryDropzone = ({
             if (e.key === 'Enter' || e.key === ' ') onPick();
         }}
         className={cn(
-            'group/drop relative flex cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border-2 border-dashed p-6 text-center transition-all duration-300',
+            'group/drop relative flex cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border-white/20 border-2 border-dashed p-6 text-center transition-all duration-300',
             dragOver
                 ? 'scale-[1.02] border-dragon-magic bg-dragon-magic/10 shadow-[0_0_24px_rgba(139,30,30,0.35)]'
                 : 'border-smoke-border bg-dark-primary hover:border-dragon-magic/60 hover:bg-dark-hover',

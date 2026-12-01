@@ -21,11 +21,11 @@ export const GalleryInput: React.FC<Props> = ({
     accept = 'image/*',
 }) => {
     const {
-        images,
+        files,
+        previews,
         error,
         inputRef,
         dragOver,
-        reading,
         removing,
         setDragOver,
         handleFiles,
@@ -35,17 +35,15 @@ export const GalleryInput: React.FC<Props> = ({
 
     return (
         <div className={cn('flex flex-col gap-3', className)}>
-            {title && (
-                <Title children={title} size='xs' />
-            )}
+            {title && <Title children={title} size="xs" />}
 
             <GalleryDropzone
                 inputRef={inputRef}
                 accept={accept}
-                count={images.length}
+                count={files.length}
                 max={max}
                 dragOver={dragOver}
-                reading={reading}
+                reading={false}
                 hasError={!!error}
                 onDragOver={(e) => {
                     e.preventDefault();
@@ -57,7 +55,7 @@ export const GalleryInput: React.FC<Props> = ({
                 onChange={handleFiles}
             />
 
-            <GalleryPreview images={images} removing={removing} onRemove={remove} />
+            <GalleryPreview previews={previews} removing={removing} onRemove={remove} />
 
             <p className="min-h-5 text-xs text-dragon transition-colors">{error ?? ' '}</p>
         </div>

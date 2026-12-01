@@ -1,38 +1,30 @@
 import { Layout } from '@/component/core';
-import { Title } from '@/component/ui/title';
+import { DragonBackground } from '@/component/ui';
 import { CharacterForm } from '@/component/widget';
-import { useNavigate } from 'react-router-dom';
 
 export const CreateCharacter = () => {
-    const navigate = useNavigate();
-
     return (
         <Layout
-            maxWidth="max-w-[1000px]"
+            maxWidth="max-w-[800px]"
             breadcrumbs={[
                 { label: 'Главная', href: '/' },
                 { label: 'Персонажи', href: '/characters' },
                 { label: 'Создание' },
             ]}
         >
-            <div className="flex flex-col gap-2">
-                <Title as="h1" size="xl" className="text-platinum">
-                    Новый персонаж
-                </Title>
-                <p className="text-sm text-smoke-muted">
-                    Заполните информацию — имя, теги, описание и галерею. Всё можно
-                    изменить позже.
-                </p>
-            </div>
+            <DragonBackground />
+            <div className="relative">
 
-            <div className="mt-6 rounded-2xl border border-smoke-border bg-dark-card p-5 sm:p-7 2xl:p-9">
-                <CharacterForm
-                    onSuccess={(data) => {
-                        console.log('created', data);
-                        navigate('/characters');
-                    }}
-                    onCancel={() => navigate(-1)}
-                />
+                <header className="mb-8 flex flex-col gap-2">
+                    <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl min-[900px]:text-5xl">
+                        Новый персонаж
+                    </h1>
+                    <div className="mt-1 h-1 w-16 rounded-full bg-linear-to-r from-dragon-magic to-transparent" />
+                </header>
+
+                <div className="rounded-2xl bg-dark-primary/60 p-5 shadow-2xl backdrop-blur-sm sm:p-7 2xl:p-9">
+                    <CharacterForm />
+                </div>
             </div>
         </Layout>
     );

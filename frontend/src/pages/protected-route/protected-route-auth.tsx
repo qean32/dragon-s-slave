@@ -7,7 +7,7 @@ interface Props {
 
 
 export const ProtectedRouteAuth: React.FC<Props> = ({ children }: Props) => {
-    if (true) {
+    if (false) {
         return <NeedAuth />
     }
 

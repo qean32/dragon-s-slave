@@ -78,21 +78,16 @@ function mapEntity(data: relatedType): {
             return {
                 title: data.name,
                 subtitle: data.otherNames[0],
-                image: data.gallery[0] ?? SPARE,
+                image: data.label ?? data.gallery[0] ?? SPARE,
             };
         case 'entity':
         case 'item':
+        case 'mechanics':
         case 'map':
             return {
                 title: data.name,
                 subtitle: undefined,
-                image: data.gallery[0] ?? SPARE,
-            };
-        case 'mechanics':
-            return {
-                title: data.name,
-                subtitle: undefined,
-                image: SPARE,
+                image: data.label ?? data.gallery[0] ?? SPARE,
             };
         default: {
             const _exhaustive: never = data;

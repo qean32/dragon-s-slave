@@ -27,19 +27,15 @@ export const name = z
 
 export const description = z
     .string()
-    .max(2, { message: 'Максимальная длина - 2000' })
-    .optional()
-    .default('');
-
-export const label = z
-    .string()
-    .max(60, { message: 'Максимальная длина - 60' })
+    .max(2000, { message: 'Максимальная длина - 2000' })
     .optional()
     .default('');
 
 export const gallery = z
-    .array(z.url({ message: 'Ссылка должна быть валидным URL' }))
+    .array(z.file().refine((f) => f.type.startsWith('image/'), 'Только изображения'))
     .default([]);
+
+export const label = z.file().optional();
 
 export const confirmPassword = ({ confirmPassword, password }: { confirmPassword: string, password: string }, ctx: any) => {
     if (confirmPassword !== password) {

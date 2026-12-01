@@ -14,6 +14,7 @@ export const tip = [
 ]
 
 export const entityMock: entityType = {
+    label: "",
     kind: 'entity',
     id: 1,
     name: 'Убийца Гоблинов',
@@ -30,6 +31,7 @@ export const entityMock: entityType = {
 };
 
 export const characterMock: characterType = {
+    label: "",
     kind: 'character',
     id: 1,
     name: 'Дворф-шаман',
@@ -62,10 +64,10 @@ export const characterMock: characterType = {
 `.trim(),
     author: 'Rendels',
     related: [entityMock, entityMock, entityMock, entityMock],
-    entity: entityMock,
 };
 
 export const itemMock: itemType = {
+    label: "",
     kind: 'item',
     id: 1,
     name: 'Меч Убийцы Гоблинов',
@@ -83,6 +85,7 @@ export const itemMock: itemType = {
 };
 
 export const mapMock: mapType = {
+    label: "",
     kind: 'map',
     id: 1,
     name: 'Пещера гоблинов',
@@ -100,6 +103,7 @@ export const mapMock: mapType = {
 };
 
 export const mechanicsMock: mechanicsType = {
+    label: "",
     kind: 'mechanics',
     id: 1,
     gallery: [
