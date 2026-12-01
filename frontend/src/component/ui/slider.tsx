@@ -16,7 +16,6 @@ export const Slider = ({ title, children, className }: Props) => {
         const el = sliderRef.current;
         if (!el) return;
         const { scrollLeft, scrollWidth, clientWidth } = el;
-        // допуск 1px из-за дробных пикселей
         setCanLeft(scrollLeft > 1);
         setCanRight(scrollLeft + clientWidth < scrollWidth - 1);
     }, []);

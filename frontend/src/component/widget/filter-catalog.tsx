@@ -10,7 +10,7 @@ interface Props {
     className?: string;
 }
 
-export const TYPE_OPTIONS = [
+const TYPE_OPTIONS = [
     { value: 'any', label: 'Любой' },
     { value: 'tv', label: 'ТВ' },
     { value: 'movie', label: 'Фильм' },
@@ -19,7 +19,7 @@ export const TYPE_OPTIONS = [
     { value: 'special', label: 'Спецвыпуск' },
 ];
 
-export const STATUS_OPTIONS = [
+const STATUS_OPTIONS = [
     { value: 'any', label: 'Любой' },
     { value: 'ongoing', label: 'Онгоинг' },
     { value: 'released', label: 'Вышел' },

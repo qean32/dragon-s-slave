@@ -3,6 +3,7 @@ import { Logo } from '@/component/ui';
 import { cn } from '@/lib/func';
 import { SidebarItem } from './sidebar-item';
 import { BookIcon, CommunityIcon, HomeIcon, LogoIcon, PersonIcon } from '@/assets/icon';
+import { useBack } from '@/lib/hook';
 
 interface Props {
     className?: string;
@@ -11,6 +12,7 @@ interface Props {
 export const Sidebar = ({ className }: Props) => {
     const navigate = useNavigate();
     const { pathname } = useLocation();
+    const goBack = useBack()
 
     const isActive = (path: string) =>
         path === '/' ? pathname === '/' : pathname.startsWith(path);
@@ -31,6 +33,25 @@ export const Sidebar = ({ className }: Props) => {
                 className="flex min-h-0 w-full flex-1 flex-col items-center gap-2 scrollbar-none"
                 aria-label="Основная навигация"
             >
+                <SidebarItem
+                    icon={
+                        <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="transition-transform duration-200 group-hover:-translate-x-0.5"
+                        >
+                            <path d="M19 12H5M12 19l-7-7 7-7" />
+                        </svg>
+                    }
+                    label="Назад"
+                    onClick={() => goBack()}
+                />
                 <SidebarItem
                     icon={<HomeIcon />}
                     label="Главная"

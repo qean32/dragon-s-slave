@@ -1,11 +1,10 @@
 import z from "zod";
-import { tags, name, description, label, gallery } from "./core";
+import { tags, name, description, gallery } from "./core";
 
 export const characterSchema = z.object({
     tags: tags,
     name: name,
     description: description,
-    label: label,
     gallery: gallery,
     entity: z
         .string({

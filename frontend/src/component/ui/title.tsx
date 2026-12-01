@@ -5,11 +5,12 @@ type HeadingLevel = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 
 interface Props extends React.HTMLAttributes<HTMLHeadingElement> {
     as?: HeadingLevel;
-    size?: 'sm' | 'md' | 'lg' | 'xl';
+    size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
     children: React.ReactNode;
 }
 
 const sizeStyles = {
+    xs: 'text-sm sm:text-base 2xl:text-lg',
     sm: 'text-lg sm:text-xl',
     md: 'text-xl sm:text-2xl 2xl:text-3xl',
     lg: 'text-2xl sm:text-3xl 2xl:text-4xl',

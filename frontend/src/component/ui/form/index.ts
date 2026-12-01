@@ -6,3 +6,4 @@ export * from './google-button';
 export * from './select';
 export * from './search';
 export * from './text-area';
+export * from './gallery/input-gallery';

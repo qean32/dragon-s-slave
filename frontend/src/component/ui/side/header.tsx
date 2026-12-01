@@ -29,18 +29,32 @@ function mapHeader(data: relatedType): {
     subtitle?: string;
     extra?: string;
 } {
-    if ('otherNames' in data) {
-        const [primaryOther, ...restOther] = data.otherNames;
-        return {
-            name: data.name,
-            subtitle: primaryOther,
-            extra: restOther.length > 0 ? restOther.join(' · ') : undefined,
-        };
+    switch (data.kind) {
+        case 'character': {
+            const [primaryOther, ...restOther] = data.otherNames;
+            return {
+                name: data.name,
+                subtitle: primaryOther,
+                extra: restOther.length > 0 ? restOther.join(' · ') : undefined,
+            };
+        }
+        case 'entity':
+        case 'item':
+        case 'map':
+            return {
+                name: data.name,
+                subtitle: undefined,
+                extra: undefined,
+            };
+        case 'mechanics':
+            return {
+                name: data.name,
+                subtitle: undefined,
+                extra: undefined,
+            };
+        default: {
+            const _exhaustive: never = data;
+            return _exhaustive;
+        }
     }
-
-    return {
-        name: data.name,
-        subtitle: undefined,
-        extra: undefined,
-    };
 }

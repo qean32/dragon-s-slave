@@ -14,6 +14,7 @@ export const tip = [
 ]
 
 export const entityMock: entityType = {
+    kind: 'entity',
     id: 1,
     name: 'Убийца Гоблинов',
     description: 'Фэнтези-ранобэ Наоцугу Кагаю о приключениях Убийцы Гоблинов.',
@@ -29,6 +30,7 @@ export const entityMock: entityType = {
 };
 
 export const characterMock: characterType = {
+    kind: 'character',
     id: 1,
     name: 'Дворф-шаман',
     otherNames: ['Dwarf Shaman'],
@@ -64,6 +66,7 @@ export const characterMock: characterType = {
 };
 
 export const itemMock: itemType = {
+    kind: 'item',
     id: 1,
     name: 'Меч Убийцы Гоблинов',
     description: 'Короткий меч, которым Убийца Гоблинов истребляет гоблинов.',
@@ -80,6 +83,7 @@ export const itemMock: itemType = {
 };
 
 export const mapMock: mapType = {
+    kind: 'map',
     id: 1,
     name: 'Пещера гоблинов',
     description: 'Подземная пещера, где обитают гоблины.',
@@ -96,6 +100,7 @@ export const mapMock: mapType = {
 };
 
 export const mechanicsMock: mechanicsType = {
+    kind: 'mechanics',
     id: 1,
     gallery: [
         'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoqaOp7Z_xQZp4kh8z1wphmPJZ4Dz5-MvhzvVa9Uw82mmpgrVhpKO8dbs&s=10',
