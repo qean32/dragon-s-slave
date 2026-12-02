@@ -8,3 +8,4 @@ export * from './map.type';
 export * from './item.type';
 export * from './mechanics.type';
 export * from './tag.type';
+export * from './user.type';

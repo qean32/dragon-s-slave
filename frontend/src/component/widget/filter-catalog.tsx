@@ -5,26 +5,11 @@ import { useMyForm } from '@/lib/hook';
 import { filterFormSchema, filterSchema } from '@/model'; // замени на свою filterSchema
 import { FormProvider } from 'react-hook-form';
 import { Title } from '../ui/title';
+import { MockData, MockData2 } from '@/config';
 
 interface Props {
     className?: string;
 }
-
-const TYPE_OPTIONS = [
-    { value: 'any', label: 'Любой' },
-    { value: 'tv', label: 'ТВ' },
-    { value: 'movie', label: 'Фильм' },
-    { value: 'ova', label: 'OVA' },
-    { value: 'ona', label: 'ONA' },
-    { value: 'special', label: 'Спецвыпуск' },
-];
-
-const STATUS_OPTIONS = [
-    { value: 'any', label: 'Любой' },
-    { value: 'ongoing', label: 'Онгоинг' },
-    { value: 'released', label: 'Вышел' },
-    { value: 'announced', label: 'Анонс' },
-];
 
 export const FilterCatalog = ({ className }: Props) => {
     const { form, clear } = useMyForm<filterFormSchema>(
@@ -59,13 +44,13 @@ export const FilterCatalog = ({ className }: Props) => {
                         <Select
                             icon={<LogoIcon />}
                             title="Статус"
-                            options={STATUS_OPTIONS}
+                            options={MockData}
                             name="status"
                         />
                         <Select
                             icon={<LogoIcon />}
                             title="Тип"
-                            options={TYPE_OPTIONS}
+                            options={MockData2}
                             name="type"
                         />
                     </div>
@@ -73,21 +58,21 @@ export const FilterCatalog = ({ className }: Props) => {
                     <Select
                         icon={<LogoIcon />}
                         title="Мой список"
-                        options={TYPE_OPTIONS}
+                        options={MockData}
                         name="myList"
                     />
 
                     <MultipleSelect
                         icon={<LogoIcon />}
                         title="Жанры"
-                        options={TYPE_OPTIONS}
+                        options={MockData2}
                         name="genres"
                     />
 
                     <MultipleSelect
                         icon={<LogoIcon />}
                         title="Темы"
-                        options={TYPE_OPTIONS}
+                        options={MockData2}
                         name="themes"
                     />
                 </aside>

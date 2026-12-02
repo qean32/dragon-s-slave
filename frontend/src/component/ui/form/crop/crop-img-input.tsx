@@ -74,7 +74,7 @@ export const CropImgInput: React.FC<Props> = ({
                         src={preview}
                         alt=""
                         style={{ aspectRatio: aspect }}
-                        className="bject-cover transition-transform duration-300 group-hover:scale-105"
+                        className="bject-cover transition-transform duration-300 group-hover:scale-101"
                     />
                 ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-smoke-muted">

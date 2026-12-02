@@ -15,7 +15,6 @@ interface CreateItem {
     description: string;
     href: string;
     icon: React.ReactNode;
-    accent: string;
 }
 
 const ITEMS: CreateItem[] = [
@@ -24,35 +23,36 @@ const ITEMS: CreateItem[] = [
         description: 'Герой, NPC или легендарная личность',
         href: '/create-character',
         icon: <PersonIcon />,
-        accent: 'from-dragon-magic/20 to-transparent',
     },
     {
         title: 'Сущность',
         description: 'Фракция, бог, организация или раса',
         href: '/create-entity',
         icon: <BookIcon />,
-        accent: 'from-magic/20 to-transparent',
     },
     {
         title: 'Предмет',
         description: 'Артефакт, оружие или редкий ресурс',
         href: '/create-item',
         icon: <ForgeIcon />,
-        accent: 'from-dragon/20 to-transparent',
     },
     {
         title: 'Карта',
         description: 'Локация, подземелье или регион',
         href: '/create-map',
         icon: <MapIcon />,
-        accent: 'from-smoke/20 to-transparent',
     },
     {
         title: 'Механика',
         description: 'Правило, система или способность мира',
         href: '/create-mechanics',
         icon: <LogoIcon className='transition duration-300' />,
-        accent: 'from-magic-light/20 to-transparent',
+    },
+    {
+        title: 'Тэг',
+        description: 'Тэг',
+        href: '/create-tag',
+        icon: <LogoIcon className='transition duration-300' />,
     },
 ];
 
@@ -82,16 +82,19 @@ export const Hub = () => {
                             type="button"
                             onClick={() => navigate(item.href)}
                             className={cn(
-                                'group flex flex-col items-center justify-center gap-3 w-50 aspect-square rounded-2xl p-6',
-                                'bg-dark-card/60 ring-1 ring-smoke-border backdrop-blur-sm icon-btn-container',
-                                'transition-all duration-300 hover:-translate-y-1 hover:bg-dark-card hover:ring-dragon-magic/60',
+                                'group flex flex-col items-center justify-center gap-3 w-50 aspect-square rounded-2xl p-6 bg-dark',
+                                'bg-dark-card/60 border-3 border-white/20 backdrop-blur-sm icon-btn-container cursor-pointer',
+                                'transition-all duration-300 hover:-translate-y-1 hover:bg-dark-card hover:border-dragon-magic/60',
                                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dragon-magic',
                             )}
                         >
                             {item.icon}
-                            <h2 className="text-sm font-semibold text-white transition-colors group-hover:text-dragon-magic sm:text-base">
-                                {item.title}
-                            </h2>
+                            <Title
+                                as='h2'
+                                size='sm'
+                                children={item.title} className='text-white transition-colors group-hover:text-dragon-magic'
+                            />
+                            <p className='text-xs group-hover:text-dragon-magic'>{item.description}</p>
                         </button>
                     ))}
                 </div>

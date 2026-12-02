@@ -27,7 +27,7 @@ export const GalleryPreview = ({ previews, removing, onRemove }: Props) => {
                             alt={`Фото ${idx + 1}`}
                             loading="lazy"
                             className={cn(
-                                'h-full w-full object-cover transition-transform duration-300 group-hover:scale-105',
+                                'h-full w-full object-cover transition-transform duration-300 group-hover:scale-101',
                                 isRemoving && 'scale-95 opacity-0 transition-all duration-200',
                             )}
                         />

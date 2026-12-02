@@ -12,20 +12,13 @@ import { entityFormSchema, entitySchema } from '@/model';
 import { FormProvider } from 'react-hook-form';
 import { cn } from '@/lib/func';
 import { LogoIcon } from '@/assets/icon';
+import { MockData2 } from '@/config';
 
 interface Props {
     defaultValues?: Partial<entityFormSchema>;
     onSuccess?: (data: entityFormSchema) => void;
-    onCancel?: () => void;
     className?: string;
 }
-
-export const STATUS_OPTIONS = [
-    { value: 'any', label: 'Любой' },
-    { value: 'ongoing', label: 'Онгоинг' },
-    { value: 'released', label: 'Вышел' },
-    { value: 'announced', label: 'Анонс' },
-];
 
 export const EntityForm = ({ onSuccess, className }: Props) => {
     const { form, submitHandler } = useMyForm<entityFormSchema>(
@@ -45,7 +38,7 @@ export const EntityForm = ({ onSuccess, className }: Props) => {
 
                         <div className="flex min-w-0 flex-1 flex-col gap-4">
                             <TextInput name="name" title="Название сущности" placeholder="..." />
-                            <MultipleSelect name="tags" options={STATUS_OPTIONS} icon={<LogoIcon />} title="Теги" />
+                            <MultipleSelect name="tags" options={MockData2} icon={<LogoIcon />} title="Теги" />
                         </div>
                     </div>
                 </section>

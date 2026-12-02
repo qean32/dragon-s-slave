@@ -45,7 +45,7 @@ export const Card = ({ data, variant = 'grid', className }: Props) => {
                         src={image}
                         alt={title}
                         loading="lazy"
-                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-101"
                     />
                 ) : (
                     <div className="flex h-full w-full items-center justify-center text-sm text-smoke-muted bg-dark-primary">

@@ -1,5 +1,4 @@
 import { Layout } from '@/component/core';
-import { DragonBackground } from '@/component/ui';
 import { CharacterForm } from '@/component/widget';
 
 export const CreateCharacter = () => {
@@ -12,7 +11,6 @@ export const CreateCharacter = () => {
                 { label: 'Создание' },
             ]}
         >
-            <DragonBackground />
             <div className="relative">
 
                 <header className="mb-8 flex flex-col gap-2">

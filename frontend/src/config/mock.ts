@@ -131,3 +131,19 @@ export const relatedMock: relatedListType = [
     { ...mapMock, id: 5 },
     { ...mechanicsMock, id: 6 },
 ];
+
+export const MockData = [
+    { value: 'any', label: 'Любой' },
+    { value: 'tv', label: 'ТВ' },
+    { value: 'movie', label: 'Фильм' },
+    { value: 'ova', label: 'OVA' },
+    { value: 'ona', label: 'ONA' },
+    { value: 'special', label: 'Спецвыпуск' },
+];
+
+export const MockData2 = [
+    { value: 'any', label: 'Любой' },
+    { value: 'ongoing', label: 'Онгоинг' },
+    { value: 'released', label: 'Вышел' },
+    { value: 'announced', label: 'Анонс' },
+];

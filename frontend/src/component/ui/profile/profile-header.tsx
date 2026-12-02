@@ -1,0 +1,61 @@
+import { HiddenButton } from '@/component/ui';
+import { Title } from '@/component/ui/title';
+import { cn } from '@/lib/func';
+import type { userType } from '@/model';
+import { ProfileStats } from './profile-stats';
+
+interface Props {
+    user: userType;
+    isOwner?: boolean;
+    className?: string;
+}
+
+export const ProfileHeader = ({ user, isOwner = false, className }: Props) => {
+    const initial = user.name.trim().charAt(0).toUpperCase() || '?';
+
+    return (
+        <section
+            className={cn(
+                'flex flex-col gap-5 rounded-2xl bg-darkness p-5 sm:flex-row sm:items-start sm:gap-6 sm:p-6 2xl:gap-8 2xl:p-8',
+                className,
+            )}
+        >
+            <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-border-hover sm:h-24 sm:w-24 2xl:h-28 2xl:w-28">
+                <span className="text-2xl font-semibold text-text-secondary sm:text-3xl 2xl:text-4xl">
+                    {initial}
+                </span>
+            </div>
+
+            <div className="flex min-w-0 flex-1 flex-col gap-3">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0">
+                        <Title
+                            as="h1"
+                            size="xl"
+                            className="font-bold tracking-tight text-platinum"
+                        >
+                            {user.name}
+                        </Title>
+                        <p className="mt-1 text-sm font-medium text-text-secondary">
+                            {user.email}
+                        </p>
+                    </div>
+
+                    {isOwner && (
+                        <HiddenButton className="shrink-0">
+                            Редактировать профиль
+                        </HiddenButton>
+                    )}
+                </div>
+
+                {user.bio && (
+                    <p className="max-w-2xl text-sm leading-relaxed text-text-secondary">
+                        {user.bio}
+                    </p>
+                )}
+
+                <ProfileStats items={[{ label: 'работ', value: user.stats.works },]} />
+            </div>
+        </section>
+    );
+};

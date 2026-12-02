@@ -3,12 +3,14 @@ import * as page from '@/pages'
 import { Sidebar } from "./component/widget/sidebar/sidebar"
 import { ProtectedRouteAuth } from "./pages/protected-route"
 import { MainLoader } from '@/component/widget'
+import { Background } from "./component/ui"
 
 export const Router = () => {
     return (
         <BrowserRouter>
             <MainLoader />
             <Sidebar />
+            <Background />
             <Routes>
                 <Route element={<page.TechWork />} path="/" />
                 <Route element={<page.Auth />} path="/auth" />
@@ -29,6 +31,7 @@ export const Router = () => {
                 <Route element={<ProtectedRouteAuth><page.CreateItem /></ProtectedRouteAuth>} path="/create-item" />
                 <Route element={<ProtectedRouteAuth><page.CreateEntity /></ProtectedRouteAuth>} path="/create-entity" />
                 <Route element={<ProtectedRouteAuth><page.CreateMechanics /></ProtectedRouteAuth>} path="/create-mechanics" />
+                <Route element={<ProtectedRouteAuth><page.CreateTag /></ProtectedRouteAuth>} path="/create-tag" />
 
                 <Route element={<page._404 />} path="*" />
             </Routes>

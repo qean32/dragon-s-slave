@@ -61,7 +61,7 @@ export const GalleryDropzone = ({
         <span
             className={cn(
                 'flex h-10 w-10 items-center justify-center rounded-full bg-dark-card text-dragon-magic transition-transform duration-300',
-                dragOver ? 'scale-110 rotate-90' : 'group-hover/drop:scale-105',
+                dragOver ? 'scale-110 rotate-90' : 'group-hover/drop:scale-101',
             )}
         >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

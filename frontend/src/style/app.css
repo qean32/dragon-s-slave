@@ -3,21 +3,21 @@
 
 @theme {
     /* === Якоря палитры (заданы пользователем) === */
-    --color-dragon: #8B1E1E;
+    --color-dragon: #7C3AED;
     /* основной акцентный оттенок */
     --color-platinum: #ECECEC;
     /* основной цвет текста */
 
     /* === Семья акцента (dragon) === */
-    --color-dragon-dark: #5E1515;
+    --color-dragon-dark: #5B21B6;
     /* затемнённый акцент */
-    --color-dragon-hover: #B33232;
+    --color-dragon-hover: #8B5CF6;
     /* акцент при наведении */
-    --color-dragon-magic: #8B1E1E;
+    --color-dragon-magic: #7C3AED;
     /* фокус-обводки, кольца, активные состояния */
-    --color-dragon-elevated: #B33232;
+    --color-dragon-elevated: #8B5CF6;
     /* возвышенные поверхности акцентом */
-    --color-dragon-pattern: #160A0A;
+    --color-dragon-pattern: #0F0A1A;
     /* декоративный фон (страница авторизации) */
 
     /* Текст на фоне акцента */
@@ -41,7 +41,7 @@
 
     /* === Рамки === */
     --color-border: #262626;
-    --color-border-dragon: #8B1E1E;
+    --color-border-dragon: #7C3AED;
     --color-border-hover: #3A3A3A;
 }
 

@@ -12,26 +12,13 @@ import { characterFormSchema, characterSchema } from '@/model';
 import { FormProvider } from 'react-hook-form';
 import { cn } from '@/lib/func';
 import { LogoIcon } from '@/assets/icon';
+import { MockData2 } from '@/config';
 
 interface Props {
     defaultValues?: Partial<characterFormSchema>;
     onSuccess?: (data: characterFormSchema) => void;
-    onCancel?: () => void;
     className?: string;
 }
-
-export const STATUS_OPTIONS = [
-    { value: 'any', label: 'Любой' },
-    { value: 'ongoing', label: 'Онгоинг' },
-    { value: 'released', label: 'Вышел' },
-    { value: 'announced', label: 'Анонс' },
-];
-
-export const ENTITY_OPTIONS = [
-    { value: '1', label: 'Убийца Гоблинов' },
-    { value: '2', label: 'Корона меча' },
-    { value: '3', label: 'Убийца Гоблинов 2' },
-];
 
 export const CharacterForm = ({ onSuccess, className }: Props) => {
     const { form, submitHandler } = useMyForm<characterFormSchema>(
@@ -60,7 +47,7 @@ export const CharacterForm = ({ onSuccess, className }: Props) => {
                             </div>
                             <MultipleSelect
                                 name="tags"
-                                options={STATUS_OPTIONS}
+                                options={MockData2}
                                 icon={<LogoIcon />}
                                 title="Теги"
                             />

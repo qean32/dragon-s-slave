@@ -10,15 +10,15 @@ const MOCK = [
 
 export const Catalog = () => (
     <Layout
-        breadcrumbs={[{ label: 'Главная', href: '/' }, { label: 'Каталог аниме' }]}
+        breadcrumbs={[{ label: 'Главная', href: '/' }, { label: 'Каталог' }]}
     >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <Title as="h1" size="xl" className="font-bold tracking-tight text-platinum">
-                Каталог аниме
+                Каталог
             </Title>
 
             <div className="text-sm font-medium text-text-secondary">
-                Найдено <span className="font-semibold text-text-primary">9 639</span> аниме
+                Найдено <span className="font-semibold text-text-primary">9 639</span> работ
                 <span className="mx-2 text-border-hover">·</span>
                 страница <span className="font-semibold text-text-primary">1</span> из{' '}
                 <span className="font-semibold text-text-primary">482</span>

@@ -1,10 +1,7 @@
-import { useNavigate } from 'react-router-dom';
 import { Layout } from '@/component/core';
-import { DragonBackground } from '@/component/ui';
 import { EntityForm } from '@/component/widget';
 
 export const CreateEntity = () => {
-    const navigate = useNavigate();
 
     return (
         <Layout
@@ -15,7 +12,6 @@ export const CreateEntity = () => {
                 { label: 'Создание' },
             ]}
         >
-            <DragonBackground />
             <div className="relative">
                 <header className="mb-8 flex flex-col gap-2">
                     <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl min-[900px]:text-5xl">
@@ -25,13 +21,7 @@ export const CreateEntity = () => {
                 </header>
 
                 <div className="rounded-2xl bg-dark-primary/60 p-5 shadow-2xl backdrop-blur-sm sm:p-7 2xl:p-9">
-                    <EntityForm
-                        onSuccess={(data) => {
-                            console.log('created', data);
-                            navigate('/entities');
-                        }}
-                        onCancel={() => navigate(-1)}
-                    />
+                    <EntityForm />
                 </div>
             </div>
         </Layout>
