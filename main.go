@@ -1,6 +1,7 @@
 package main
 
 import (
+	"changeme/service"
 	"embed"
 
 	"log"
@@ -38,7 +39,13 @@ func main() {
 		Name:        "zxccurseeed",
 		Description: "A demo of using raw HTML & CSS",
 		Services: []application.Service{
-			application.NewService(&GreetService{}),
+			application.NewService(service.NewItemService()),
+			application.NewService(service.NewMapService()),
+			application.NewService(service.NewMechanicsService()),
+			application.NewService(service.NewEntityService()),
+			application.NewService(service.NewCharacterService()),
+			application.NewService(service.NewUserService()),
+			application.NewService(service.NewTagService()),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
@@ -56,10 +63,10 @@ func main() {
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Title: "",
 		// Window sized to the golden ratio (1000 / 618 ≈ 1.618).
-		Width:  1000,
-		Height: 618,
+		Width:     1000,
+		Height:    618,
 		MinHeight: 618,
-		MinWidth: 1000,
+		MinWidth:  1000,
 		Mac: application.MacWindow{
 			InvisibleTitleBarHeight: 50,
 			Backdrop:                application.MacBackdropTranslucent,
