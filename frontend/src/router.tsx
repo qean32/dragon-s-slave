@@ -12,12 +12,9 @@ export const Router = () => {
 
             <Routes>
                 <Route element={<page.Main />} path="/" />
-                <Route element={<page.Auth />} path="/auth" />
                 <Route element={<page.Test />} path="/test" />
                 <Route element={<page.Catalog />} path="/catalog" />
                 <Route element={<page.Hub />} path="/hub" />
-
-                <Route element={<page.Profile />} path="/profile/:id" />
 
                 <Route element={<page.Character />} path="/character/:id" />
                 <Route element={<page.Item />} path="/item/:id" />
@@ -31,6 +28,11 @@ export const Router = () => {
                 <Route element={<ProtectedRouteAuth><page.CreateEntity /></ProtectedRouteAuth>} path="/create-entity" />
                 <Route element={<ProtectedRouteAuth><page.CreateMechanics /></ProtectedRouteAuth>} path="/create-mechanics" />
                 <Route element={<ProtectedRouteAuth><page.CreateTag /></ProtectedRouteAuth>} path="/create-tag" />
+
+                <Route element={<page.Profile />} path="/profile/:id" />
+                <Route element={<page.Auth />} path="/auth" />
+                <Route element={<page.ChangePassword />} path="/change-psw" />
+                <Route element={<page.ResetPassword />} path="/reset-psw" />
 
                 <Route element={<page._404 />} path="*" />
             </Routes>

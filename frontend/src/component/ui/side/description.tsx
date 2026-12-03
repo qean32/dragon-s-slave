@@ -40,7 +40,7 @@ export const Description = ({
                     ref={contentRef}
                     className={cn(
                         'prose prose-invert max-w-none text-[15px] leading-relaxed text-smoke-dark bg-dark-primary',
-                        'px-7 p-5 rounded-lg border-dark border-2 outline-dark-primary outline-1',
+                        'px-4 p-2 rounded-lg border-dark border-2 outline-dark-primary outline-1',
                         '[&_a]:text-magic-light [&_a]:underline',
                         '[&_code]:rounded [&_code]:bg-dark-card [&_code]:px-1',
                         '[&_h1]:text-xl [&_h2]:text-lg [&_h3]:text-base',

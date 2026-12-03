@@ -1,0 +1,31 @@
+import { ChangePasswordForm } from '@/component/widget';
+
+export const ChangePassword = () => {
+    return (
+        <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-dark px-4 py-8 sm:py-12">
+            {/* Декоративное свечение на фоне */}
+            <div
+                className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-dragon-magic/10 blur-[120px]"
+                aria-hidden
+            />
+
+            <div className="relative z-10 w-full max-w-[460px]">
+                {/* Шапка */}
+                <header className="mb-6 flex flex-col items-center text-center">
+                    <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                        Смена пароля
+                    </h1>
+                    <div className="mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-dragon-magic to-transparent" />
+                    <p className="mt-4 text-sm text-text-secondary">
+                        Придумайте новый пароль — он заменит текущий сразу после сохранения.
+                    </p>
+                </header>
+
+                {/* Карточка формы */}
+                <div className="rounded-2xl border border-border bg-dark-primary/60 p-6 shadow-2xl backdrop-blur-sm sm:p-8 2xl:p-10">
+                    <ChangePasswordForm />
+                </div>
+            </div>
+        </main>
+    );
+};

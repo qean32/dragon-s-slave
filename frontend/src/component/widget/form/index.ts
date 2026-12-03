@@ -6,3 +6,5 @@ export * from './map';
 export * from './item';
 export * from './mechanics';
 export * from './tag';
+export * from './reset-password';
+export * from './change-password';
