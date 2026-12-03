@@ -1,5 +1,4 @@
 import { cn } from '@/lib/func';
-import { DragonLarge } from '@/assets/icon';
 
 interface Props {
     className?: string;
@@ -14,7 +13,5 @@ export const Background = ({ className }: Props) => (
         aria-hidden
     >
         <div className="absolute left-1/2 top-0 h-150 w-150 -translate-x-1/2 rounded-full bg-dragon-magic/15 blur-[120px]" />
-
-        <DragonLarge className="absolute -right-10 top-0 h-138 w-188 opacity-25" />
     </div>
 );

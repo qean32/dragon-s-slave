@@ -9,6 +9,7 @@ import {
 } from '@/assets/icon';
 import { cn } from '@/lib/func';
 import { Title } from '@/component/ui/title';
+import { Background } from '@/component/ui';
 
 interface CreateItem {
     title: string;
@@ -67,6 +68,7 @@ export const Hub = () => {
                 { label: 'Создание' },
             ]}
         >
+            <Background />
             <div className="flex min-h-[calc(100dvh-12rem)] flex-col items-center justify-center py-10">
                 <header className="mb-12 flex flex-col items-center gap-3 text-center">
                     <Title children={"Что создаём?"} size='xl' className='font-extrabold tracking-tight text-white sm:text-4xl min-[900px]:text-5xl 2xl:text-6xl' />

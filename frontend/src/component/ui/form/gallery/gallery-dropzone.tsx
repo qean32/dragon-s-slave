@@ -72,6 +72,6 @@ export const GalleryDropzone = ({
         <span className="text-sm font-medium text-smoke transition-colors group-hover/drop:text-dragon-magic">
             {reading ? 'Обработка...' : 'Перетащите картинки или нажмите'}
         </span>
-        <span className="text-smoke-muted text-lg">{count}/{max}</span>
+        <span className="text-smoke-muted text-lg group-hover/drop:text-dragon-magic">{count}/{max}</span>
     </div>
 );
