@@ -13,15 +13,14 @@ func (s *TagService) CreateTag(item model.TagType) (*model.TagType, error) {
 	return &item, nil
 }
 
-func (s *TagService) GetTag(id int) (*model.TagType, error) {
-	return &model.TagType{
-		IDType: model.IDType{ID: id},
-		Name:   "Фэнтези",
-	}, nil
-}
-
-func (s *TagService) UpdateTag(item model.TagType) (*model.TagType, error) {
-	return &item, nil
+func (s *TagService) GetTags(id int) (*[]model.TagType, error) {
+	tags := []model.TagType{
+		{
+			IDType: model.IDType{ID: id},
+			Name:   "Фэнтези",
+		},
+	}
+	return &tags, nil
 }
 
 func (s *TagService) DeleteTag(id int) (bool, error) {
