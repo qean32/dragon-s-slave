@@ -1,22 +1,22 @@
-package wails
+package service
 
 import (
 	"context"
 
 	"google.golang.org/grpc"
 
+	"dragonfieldclient/client"
 	tag "dragonfieldclient/gen/api/tag"
 	"dragonfieldclient/model"
-	"dragonfieldclient/service"
 )
 
 type TagService struct {
-	client *service.TagClient
-	auth   *service.AuthState
+	client *client.TagClient
+	auth   *client.AuthState
 }
 
-func NewTagService(conn *grpc.ClientConn, auth *service.AuthState) *TagService {
-	return &TagService{client: service.NewTagClient(conn), auth: auth}
+func NewTagService(conn *grpc.ClientConn, auth *client.AuthState) *TagService {
+	return &TagService{client: client.NewTagClient(conn), auth: auth}
 }
 
 func (s *TagService) CreateTag(name string) (model.Tag, error) {
@@ -30,20 +30,19 @@ func (s *TagService) CreateTag(name string) (model.Tag, error) {
 }
 
 type TagListResult struct {
-	Tags  []model.Tag `json:"tags"`
-	Total int32       `json:"total"`
+	Tags []model.Tag `json:"tags"`
 }
 
 func (s *TagService) GetTags(skip, take int32, search *string) (TagListResult, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
 	defer cancel()
-	res, err := s.client.GetTags(ctx, s.auth.Access(), &tag.GetTagsRequest{
-		Skip: skip, Take: take, Search: search,
-	})
+	res, err := s.client.GetTags(ctx, s.auth.Access(), &tag.GetTagsRequest{})
 	if err != nil {
-		return TagListResult{}, toErrDTO(err)
+		return TagListResult{
+			Tags: make([]model.Tag, 0),
+		}, toErrDTO(err)
 	}
-	out := TagListResult{Total: res.GetTotal()}
+	out := TagListResult{}
 	for _, t := range res.GetTags() {
 		out.Tags = append(out.Tags, tagToModel(t))
 	}

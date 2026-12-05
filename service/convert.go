@@ -1,4 +1,4 @@
-package wails
+package service
 
 import (
 	"time"

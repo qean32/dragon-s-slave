@@ -35,3 +35,8 @@ export interface UpdateCardInput {
     "relatedIds": number[] | null;
     "attributes": { [_ in string]?: any } | null;
 }
+
+export interface UserListResult {
+    "users": model$0.User[] | null;
+    "total": number;
+}

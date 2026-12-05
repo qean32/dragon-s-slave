@@ -1,4 +1,4 @@
-package wails
+package service
 
 import (
 	"context"
@@ -7,24 +7,24 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/types/known/structpb"
 
+	"dragonfieldclient/client"
 	card "dragonfieldclient/gen/api/card"
 	"dragonfieldclient/model"
-	"dragonfieldclient/service"
 )
 
 const rpcTimeout = 10 * time.Second
 
 type CardService struct {
-	client *service.CardClient
-	auth   *service.AuthState
+	client *client.CardClient
+	auth   *client.AuthState
 }
 
-func NewCardService(conn *grpc.ClientConn, auth *service.AuthState) *CardService {
-	return &CardService{client: service.NewCardClient(conn), auth: auth}
+func NewCardService(conn *grpc.ClientConn, auth *client.AuthState) *CardService {
+	return &CardService{client: client.NewCardClient(conn), auth: auth}
 }
 
 func (s *CardService) CreateCard(
-	categoryId, subCategoryId, authorId int32,
+	categoryId int32, subCategoryId int32,
 	name, subtitle, description, label string,
 	gallery []string,
 	tagIds, relatedIds []int32,
@@ -101,7 +101,7 @@ func (s *CardService) UpdateCard(req UpdateCardInput) (model.Card, error) {
 
 	pb := &card.UpdateCardRequest{
 		Id:         req.Id,
-		CategoryId: req.CategoryId, SubCategoryId: req.SubCategoryId, AuthorId: req.AuthorId,
+		CategoryId: req.CategoryId, SubCategoryId: req.SubCategoryId,
 		Name: req.Name, Subtitle: req.Subtitle, Description: req.Description, Label: req.Label,
 		Gallery: req.Gallery, TagIds: req.TagIds, RelatedIds: req.RelatedIds,
 	}

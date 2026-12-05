@@ -16,5 +16,6 @@ export type {
     AuthResult,
     CardListResult,
     TagListResult,
-    UpdateCardInput
+    UpdateCardInput,
+    UserListResult
 } from "./models.js";

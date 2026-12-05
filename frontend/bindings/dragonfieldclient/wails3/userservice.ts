@@ -25,7 +25,7 @@ export function GetUser(id: number): $CancellablePromise<model$0.User> {
     return $Call.ByID(1023413344, id);
 }
 
-export function GetUsers(skip: number, take: number): $CancellablePromise<[model$0.User[] | null, number]> {
+export function GetUsers(skip: number, take: number): $CancellablePromise<$models.UserListResult> {
     return $Call.ByID(437453289, skip, take);
 }
 

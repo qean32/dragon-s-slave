@@ -1,4 +1,3 @@
-// src/service/category.ts
 import {
     CreateCategory,
     GetCategories,

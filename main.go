@@ -6,9 +6,6 @@ import (
 	"time"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
-
-	"dragonfieldclient/service"
-	"dragonfieldclient/wails3"
 )
 
 var assets embed.FS

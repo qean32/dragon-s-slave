@@ -1,22 +1,22 @@
-package wails
+package service
 
 import (
 	"context"
 
 	"google.golang.org/grpc"
 
+	"dragonfieldclient/client"
 	category "dragonfieldclient/gen/api/category"
 	"dragonfieldclient/model"
-	"dragonfieldclient/service"
 )
 
 type CategoryService struct {
-	client *service.CategoryClient
-	auth   *service.AuthState
+	client *client.CategoryClient
+	auth   *client.AuthState
 }
 
-func NewCategoryService(conn *grpc.ClientConn, auth *service.AuthState) *CategoryService {
-	return &CategoryService{client: service.NewCategoryClient(conn), auth: auth}
+func NewCategoryService(conn *grpc.ClientConn, auth *client.AuthState) *CategoryService {
+	return &CategoryService{client: client.NewCategoryClient(conn), auth: auth}
 }
 
 func (s *CategoryService) CreateCategory(name string) (model.Category, error) {
@@ -32,11 +32,13 @@ func (s *CategoryService) CreateCategory(name string) (model.Category, error) {
 func (s *CategoryService) GetCategories(skip, take int32) ([]model.Category, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
 	defer cancel()
-	res, err := s.client.GetCategories(ctx, s.auth.Access(), &category.GetCategoriesRequest{Skip: skip, Take: take})
+
+	res, err := s.client.GetCategories(ctx, s.auth.Access(), &category.GetCategoriesRequest{})
 	if err != nil {
-		return nil, toErrDTO(err)
+		return []model.Category{}, toErrDTO(err)
 	}
-	out := make([]model.Category, 0, len(res.GetCategories()))
+
+	out := make([]model.Category, 0, len(res.GetCategories())) // ← 0, не len
 	for _, c := range res.GetCategories() {
 		out = append(out, categoryToModel(c))
 	}
@@ -68,7 +70,7 @@ func (s *CategoryService) GetSubCategories(categoryId *int32) ([]model.SubCatego
 		CategoryId: categoryId,
 	})
 	if err != nil {
-		return nil, toErrDTO(err)
+		return make([]model.SubCategory, 0, len(res.GetSubCategories())), toErrDTO(err)
 	}
 	out := make([]model.SubCategory, 0, len(res.GetSubCategories()))
 	for _, c := range res.GetSubCategories() {
