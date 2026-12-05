@@ -1,0 +1,22 @@
+package wails
+
+import (
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+)
+
+// errDTO — безопасно сериализуется Wails в JSON.
+type errDTO struct {
+	Code    string `json:"code"`
+	Message string `json:"message"`
+}
+
+func toErrDTO(err error) *errDTO {
+	if err == nil {
+		return nil
+	}
+	if st, ok := status.FromError(err); ok {
+		return &errDTO{Code: st.Code().String(), Message: st.Message()}
+	}
+	return &errDTO{Code: codes.Unknown.String(), Message: err.Error()}
+}
