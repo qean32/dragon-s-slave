@@ -8,7 +8,7 @@ interface Props {
     card?: CardModel;
 }
 
-export const Card = ({ card = cards[1] }: Props) => {
+export const Card = ({ card = cards[0] }: Props) => {
     const gallery = card.gallery ?? [];
     const related = card.related ?? [];
 

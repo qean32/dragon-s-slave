@@ -58,6 +58,7 @@ export const cards: Card[] = [
             { id: 2, name: 'Приключения' },
             { id: 4, name: 'Комедия' },
         ],
+        author: { name: "Zxccursed", bio: "", email: "zxc@Zxc.zxc", id: 1, role: "user" },
         related: null,
         createdAt: now,
         updatedAt: now,

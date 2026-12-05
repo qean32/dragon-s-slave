@@ -7,19 +7,14 @@ import { FormProvider } from 'react-hook-form';
 
 interface Props {
     className?: string;
-    onSuccess?: () => void;
 }
 
-export const ChangePasswordForm = ({ className, onSuccess }: Props) => {
+export const ChangePasswordForm = ({ className }: Props) => {
     const [saved, setSaved] = useState(false);
 
     const { form, submitHandler } = useMyForm<changePasswordFormSchema>(
         changePasswordSchema,
         (data: changePasswordFormSchema) => {
-            // Здесь будет запрос к API: POST /auth/change-password
-            console.log('change password', data);
-            setSaved(true);
-            onSuccess?.();
         },
         () => { },
     );

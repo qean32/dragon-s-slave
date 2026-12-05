@@ -15,8 +15,8 @@ export const ForAuthors: React.FC<Props> = () => {
             <div className="grid w-8/12 gap-8 md:grid-cols-2">
                 <div>
                     <p className="text-sm font-medium uppercase tracking-wider text-dragon-hover">Авторам</p>
-                    <p className="mt-2 text-5xl font-bold tracking-tight text-platinum">
-                        Всё для <span className="text-dragon">творца</span>
+                    <p className="mt-2 text-5xl tracking-tight text-platinum">
+                        Всё для <span className="font-bold text-dragon">творца</span>
                     </p>
                     <p className="mt-3 text-lg text-text-secondary">
                         Инструменты, которые растут вместе с вашей кампанией.

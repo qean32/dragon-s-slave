@@ -7,7 +7,7 @@ interface Props {
     onSwitch: () => void;
 }
 
-export const LoginForm = ({ onSwitch }: Props) => {
+export const AuthForm = ({ onSwitch }: Props) => {
     const { form, submitHandler } =
         useMyForm<authFormSchema>(
             authSchema,

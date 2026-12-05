@@ -17,8 +17,8 @@ export const Categories: React.FC<Props> = () => {
     return (
         <section className="flex w-full justify-center py-16">
             <div className="w-8/12">
-                <p className="text-5xl font-bold tracking-tight text-platinum">
-                    Пять <span className="text-dragon">стихий</span> контента
+                <p className="text-5xl tracking-tight text-platinum">
+                    Пять <span className="font-bold text-dragon">стихий</span> контента
                 </p>
                 <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
                     {CATEGORIES.map((c) => (

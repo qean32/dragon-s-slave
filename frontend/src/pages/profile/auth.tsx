@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { LoginForm, RegistrationForm } from '@/component/widget';
+import { AuthForm, RegistrationForm } from '@/component/widget';
 import { Title } from '@/component/ui/title';
 import { cn } from '@/lib/func';
+import { Background } from '@/component/ui';
 
 type Mode = 'login' | 'register';
 
@@ -11,6 +12,7 @@ export const Auth = () => {
 
     return (
         <main className="flex min-h-dvh flex-col items-center justify-center px-4 py-2">
+            <Background />
             <div className="w-95 max-w-4xl rounded-2xl bg-darkness p-8 pt-4 shadow-lg">
                 <div className="grid">
                     <section
@@ -27,7 +29,7 @@ export const Auth = () => {
                             <Title size="md">Вход</Title>
                             <p className="text-sm text-dragon-text-muted">Войдите, чтобы продолжить</p>
                         </header>
-                        <LoginForm onSwitch={() => setMode('register')} />
+                        <AuthForm onSwitch={() => setMode('register')} />
                     </section>
 
                     <section

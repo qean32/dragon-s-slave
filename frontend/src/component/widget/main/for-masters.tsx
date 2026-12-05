@@ -23,8 +23,8 @@ export const ForMasters: React.FC<Props> = () => {
                 </ul>
                 <div className="order-1 md:order-2 md:text-right">
                     <p className="text-sm font-medium uppercase tracking-wider text-dragon-hover">Мастерам</p>
-                    <p className="mt-2 text-5xl font-bold tracking-tight text-platinum">
-                        Ведите <span className="text-dragon">игру</span>
+                    <p className="mt-2 text-5xl tracking-tight text-platinum">
+                        Ведите <span className="text-dragon font-bold">игру</span>
                     </p>
                     <p className="mt-3 text-lg text-text-secondary">
                         Всё, чтобы держать темп и не терять детали.

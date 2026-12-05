@@ -7,20 +7,14 @@ import { FormProvider } from 'react-hook-form';
 
 interface Props {
     className?: string;
-    onSuccess?: () => void;
 }
 
-export const ResetPasswordForm = ({ className, onSuccess }: Props) => {
+export const ResetPasswordForm = ({ className }: Props) => {
     const [sent, setSent] = useState(false);
 
     const { form, submitHandler } = useMyForm<resetPasswordFormSchema>(
         resetPasswordSchema,
-        (data: resetPasswordFormSchema) => {
-            // Здесь будет запрос к API: POST /auth/reset-password
-            console.log('reset password for', data.email);
-            setSent(true);
-            onSuccess?.();
-        },
+        (data: resetPasswordFormSchema) => { },
         () => { },
     );
 

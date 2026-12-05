@@ -1,3 +1,4 @@
 export * from './portal'
 export * from './root'
 export * from './layout'
+export * from './dynamic-pagination'

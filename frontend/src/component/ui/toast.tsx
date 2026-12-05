@@ -8,7 +8,7 @@ interface ToastProps {
 export const Toast = ({ t, message }: ToastProps) => (
     <div
         className={`${t.visible ? 'animate-enter' : 'animate-leave'}
-        pointer-events-auto z-50 flex w-full max-w-[calc(100vw-2rem)] items-center gap-3
+        pointer-events-auto z-50 flex w-fit max-w-[calc(100vw-2rem)] items-center gap-3
         rounded-lg bg-dark p-3 shadow-lg
         sm:max-w-md sm:p-4`}
     >

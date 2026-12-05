@@ -1,4 +1,4 @@
-export * from "./login"
+export * from "./auth"
 export * from "./registration"
 export * from './card';
 export * from './tag';

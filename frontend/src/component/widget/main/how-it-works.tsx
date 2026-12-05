@@ -32,8 +32,8 @@ export const HowItWorks: React.FC<Props> = () => {
                         <p className="text-sm font-medium uppercase tracking-wider text-dragon-hover">
                             Процесс
                         </p>
-                        <p className="mt-2 text-5xl font-bold tracking-tight text-platinum">
-                            Как это <span className="text-dragon">работает</span>
+                        <p className="mt-2 text-5xl tracking-tight text-platinum">
+                            Как это <span className="font-bold text-dragon">работает</span>
                         </p>
                     </div>
                     <button

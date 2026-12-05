@@ -15,18 +15,11 @@ export const Router = () => {
                 <Route element={<page.Test />} path="/test" />
                 <Route element={<page.Catalog />} path="/catalog" />
                 <Route element={<page.Hub />} path="/hub" />
+                <Route element={<page.Users />} path="/users" />
 
-                <Route element={<page.Card />} path="/character/:id" />
-                <Route element={<page.Card />} path="/item/:id" />
-                <Route element={<page.Card />} path="/map/:id" />
-                <Route element={<page.Card />} path="/entity/:id" />
-                <Route element={<page.Card />} path="/mechanics/:id" />
+                <Route element={<page.Card />} path="/card/:id" />
 
-                <Route element={<ProtectedRouteAuth><page.CreateCard /></ProtectedRouteAuth>} path="/create-character" />
-                <Route element={<ProtectedRouteAuth><page.CreateCard /></ProtectedRouteAuth>} path="/create-map" />
-                <Route element={<ProtectedRouteAuth><page.CreateCard /></ProtectedRouteAuth>} path="/create-item" />
-                <Route element={<ProtectedRouteAuth><page.CreateCard /></ProtectedRouteAuth>} path="/create-entity" />
-                <Route element={<ProtectedRouteAuth><page.CreateCard /></ProtectedRouteAuth>} path="/create-mechanics" />
+                <Route element={<ProtectedRouteAuth><page.CreateCard /></ProtectedRouteAuth>} path="/create-card/:category" />
                 <Route element={<ProtectedRouteAuth><page.CreateTag /></ProtectedRouteAuth>} path="/create-tag" />
 
                 <Route element={<page.Profile />} path="/profile/:id" />

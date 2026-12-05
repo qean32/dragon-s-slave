@@ -52,6 +52,12 @@ export const Sidebar = ({ className }: Props) => {
                     active={isActive('/hub')}
                 />
                 <SidebarItem
+                    icon={<ForgeIcon />}
+                    label="Создать"
+                    onClick={() => navigate('/users')}
+                    active={isActive('/users')}
+                />
+                <SidebarItem
                     icon={<BookIcon />}
                     label="Каталог"
                     onClick={() => navigate('/catalog')}
