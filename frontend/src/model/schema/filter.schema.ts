@@ -9,7 +9,7 @@ export const filterSchema = z.object({
                 issue.input === undefined ? 'Тип обязателен' : undefined,
         })
         .min(1, { message: 'Выберите тип' }),
-    name: name.optional().or(z.literal('')),
+    search: name.optional().or(z.literal('')),
 });
 
 export type filterFormSchema = z.infer<typeof filterSchema>;

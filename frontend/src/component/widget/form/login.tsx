@@ -1,6 +1,6 @@
 import { Button, GoogleButton, HiddenButton, TextInput } from '@/component/ui';
 import { useMyForm } from '@/lib/hook';
-import { loginFormSchema, loginSchema } from '@/model';
+import { authFormSchema, authSchema } from '@/model';
 import { FormProvider } from 'react-hook-form';
 
 interface Props {
@@ -9,9 +9,9 @@ interface Props {
 
 export const LoginForm = ({ onSwitch }: Props) => {
     const { form, submitHandler } =
-        useMyForm<loginFormSchema>(
-            loginSchema,
-            (data: loginFormSchema) => { },
+        useMyForm<authFormSchema>(
+            authSchema,
+            (data: authFormSchema) => { },
             () => { }
         );
 

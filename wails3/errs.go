@@ -11,6 +11,10 @@ type errDTO struct {
 	Message string `json:"message"`
 }
 
+func (e *errDTO) Error() string {
+	return e.Code + ": " + e.Message
+}
+
 func toErrDTO(err error) *errDTO {
 	if err == nil {
 		return nil

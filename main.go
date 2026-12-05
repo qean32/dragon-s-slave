@@ -11,7 +11,6 @@ import (
 	"dragonfieldclient/wails3"
 )
 
-//go:embed all:frontend/dist
 var assets embed.FS
 
 func init() {
