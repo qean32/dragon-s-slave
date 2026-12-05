@@ -1,6 +1,8 @@
 package main
 
 import (
+	"dragonfieldclient/client"
+	"dragonfieldclient/service"
 	"embed"
 	"log"
 	"time"
@@ -15,22 +17,23 @@ func init() {
 }
 
 func main() {
-	conn, err := service.Dial("localhost:8080")
+	conn, err := client.Dial("localhost:8080")
 	if err != nil {
 		log.Fatalf("grpc dial: %v", err)
 	}
 	defer conn.Close()
 
-	auth := service.NewAuthState()
+	auth := client.NewAuthState()
 
 	app := application.New(application.Options{
 		Name:        "dragonfield",
 		Description: "dragonfield client",
 		Services: []application.Service{
-			application.NewService(wails.NewCardService(conn, auth)),
-			application.NewService(wails.NewCategoryService(conn, auth)),
-			application.NewService(wails.NewTagService(conn, auth)),
-			application.NewService(wails.NewUserService(conn, auth)),
+			application.NewService(service.NewCardService(conn, auth)),
+			application.NewService(service.NewCategoryService(conn, auth)),
+			application.NewService(service.NewTagService(conn, auth)),
+			application.NewService(service.NewUserService(conn, auth)),
+			application.NewService(service.NewAuthService(conn, auth)),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),

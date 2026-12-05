@@ -8,22 +8,22 @@ import {
     TextInput,
 } from '@/component/ui';
 import { useMyForm } from '@/lib/hook';
-import { entityFormSchema, entitySchema } from '@/model';
+import { cardFormSchema, cardSchema } from '@/model';
 import { FormProvider } from 'react-hook-form';
 import { cn } from '@/lib/func';
 import { LogoIcon } from '@/assets/icon';
 import { MockData2 } from '@/config';
 
 interface Props {
-    defaultValues?: Partial<entityFormSchema>;
-    onSuccess?: (data: entityFormSchema) => void;
+    defaultValues?: Partial<cardFormSchema>;
+    aspect?: number
     className?: string;
 }
 
-export const EntityForm = ({ onSuccess, className }: Props) => {
-    const { form, submitHandler } = useMyForm<entityFormSchema>(
-        entitySchema,
-        (data) => onSuccess?.(data),
+export const CardForm = ({ className, aspect = 4 / 5 }: Props) => {
+    const { form, submitHandler } = useMyForm<cardFormSchema>(
+        cardSchema,
+        (data) => { },
         () => { },
     );
 
@@ -34,11 +34,23 @@ export const EntityForm = ({ onSuccess, className }: Props) => {
                     <FormSectionTitle>Основное</FormSectionTitle>
 
                     <div className="flex items-start gap-5">
-                        <CropImgInput aspect={4 / 5} name="label" labelClass="w-50 sm:w-58 bg-dark" />
+                        <CropImgInput
+                            aspect={aspect}
+                            name="label"
+                            labelClass="w-50 sm:w-58 bg-dark"
+                        />
 
                         <div className="flex min-w-0 flex-1 flex-col gap-4">
-                            <TextInput name="name" title="Название сущности" placeholder="..." />
-                            <MultipleSelect name="tags" options={MockData2} icon={<LogoIcon />} title="Теги" />
+                            <div className="flex flex-col">
+                                <TextInput name="name" title="Имя персонажа" placeholder="..." />
+                                <TextInput name="name" title="Прочие имена" placeholder="..." />
+                            </div>
+                            <MultipleSelect
+                                name="tags"
+                                options={MockData2}
+                                icon={<LogoIcon />}
+                                title="Теги"
+                            />
                         </div>
                     </div>
                 </section>
@@ -53,7 +65,7 @@ export const EntityForm = ({ onSuccess, className }: Props) => {
                     <TextArea name="description" title="" />
                 </section>
 
-                <Button type="submit" variant="secondary">Создать сущность</Button>
+                <Button type="submit" variant="secondary">Создать карточку</Button>
             </form>
         </FormProvider>
     );

@@ -5,16 +5,17 @@ import {
     CreateSubCategory,
     GetSubCategories,
     DeleteSubCategory,
-} from "../../bindings/dragonfieldclient/wails3/categoryservice";
+} from "../../bindings/dragonfieldclient/service/categoryservice";
 import type { Category, SubCategory } from "../../bindings/dragonfieldclient/model/models";
+import { CategoryListResult, SubCategoryListResult } from "../../bindings/dragonfieldclient/service";
 
 export class CategoryService {
     async create(name: string): Promise<Category> {
         return CreateCategory(name);
     }
 
-    async list(skip = 0, take = 100): Promise<Category[]> {
-        return GetCategories(skip, take);
+    async list(): Promise<CategoryListResult> {
+        return GetCategories();
     }
 
     async delete(id: number): Promise<void> {
@@ -25,7 +26,7 @@ export class CategoryService {
         return CreateSubCategory(categoryId, name);
     }
 
-    async listSub(categoryId?: number | null): Promise<SubCategory[]> {
+    async listSub(categoryId?: number | null): Promise<SubCategoryListResult> {
         return GetSubCategories(categoryId ?? null);
     }
 

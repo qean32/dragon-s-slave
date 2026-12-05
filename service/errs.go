@@ -5,7 +5,6 @@ import (
 	"google.golang.org/grpc/status"
 )
 
-// errDTO — безопасно сериализуется Wails в JSON.
 type errDTO struct {
 	Code    string `json:"code"`
 	Message string `json:"message"`

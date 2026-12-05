@@ -9,26 +9,30 @@ import { Call as $Call, CancellablePromise as $CancellablePromise } from "@wails
 // @ts-ignore: Unused imports
 import * as model$0 from "../model/models.js";
 
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore: Unused imports
+import * as $models from "./models.js";
+
 export function CreateCategory(name: string): $CancellablePromise<model$0.Category> {
-    return $Call.ByID(1638188938, name);
+    return $Call.ByID(1739413702, name);
 }
 
 export function CreateSubCategory(categoryId: number, name: string): $CancellablePromise<model$0.SubCategory> {
-    return $Call.ByID(2225981096, categoryId, name);
+    return $Call.ByID(2737647860, categoryId, name);
 }
 
 export function DeleteCategory(id: number): $CancellablePromise<void> {
-    return $Call.ByID(3874463661, id);
+    return $Call.ByID(2812722513, id);
 }
 
 export function DeleteSubCategory(id: number): $CancellablePromise<void> {
-    return $Call.ByID(958505453, id);
+    return $Call.ByID(726660193, id);
 }
 
-export function GetCategories(skip: number, take: number): $CancellablePromise<model$0.Category[] | null> {
-    return $Call.ByID(2249042970, skip, take);
+export function GetCategories(): $CancellablePromise<$models.CategoryListResult> {
+    return $Call.ByID(3512106198);
 }
 
-export function GetSubCategories(categoryId: number | null): $CancellablePromise<model$0.SubCategory[] | null> {
-    return $Call.ByID(2558829948, categoryId);
+export function GetSubCategories(categoryId: number | null): $CancellablePromise<$models.SubCategoryListResult> {
+    return $Call.ByID(2184546776, categoryId);
 }

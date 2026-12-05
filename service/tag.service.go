@@ -33,7 +33,7 @@ type TagListResult struct {
 	Tags []model.Tag `json:"tags"`
 }
 
-func (s *TagService) GetTags(skip, take int32, search *string) (TagListResult, error) {
+func (s *TagService) GetTags(search *string) (TagListResult, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), rpcTimeout)
 	defer cancel()
 	res, err := s.client.GetTags(ctx, s.auth.Access(), &tag.GetTagsRequest{})
@@ -42,7 +42,9 @@ func (s *TagService) GetTags(skip, take int32, search *string) (TagListResult, e
 			Tags: make([]model.Tag, 0),
 		}, toErrDTO(err)
 	}
-	out := TagListResult{}
+	out := TagListResult{
+		Tags: make([]model.Tag, 0),
+	}
 	for _, t := range res.GetTags() {
 		out.Tags = append(out.Tags, tagToModel(t))
 	}

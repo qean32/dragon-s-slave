@@ -13,6 +13,7 @@ type AuthService struct {
 	client     *client.AuthClient
 	auth       *client.AuthState
 	userClient *client.UserClient
+	user       *client.AuthState
 }
 
 type AuthResult struct {

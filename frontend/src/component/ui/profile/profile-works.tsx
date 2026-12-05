@@ -1,10 +1,10 @@
 import { Card } from '@/component/ui';
 import { FilterCatalog } from '@/component/widget';
 import { cn } from '@/lib/func';
-import type { relatedType } from '@/model';
+import type { Card as CardModel } from '@/model';
 
 interface Props {
-    works: relatedType[];
+    works: CardModel[];
     total?: number;
     className?: string;
 }

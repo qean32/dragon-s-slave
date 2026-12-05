@@ -1,12 +1,11 @@
-// src/service/card.ts
 import {
     CreateCard,
     GetCard,
     GetCards,
     UpdateCard,
     DeleteCard,
-} from "../../bindings/dragonfieldclient/wails3/cardservice";
-import { CardListResult } from "../../bindings/dragonfieldclient/wails3/index";
+} from "../../bindings/dragonfieldclient/service/cardservice";
+import { CardListResult } from "../../bindings/dragonfieldclient/service/index";
 import type { Card } from "../../bindings/dragonfieldclient/model/models";
 import type { cardFormSchema } from "@/model/schema";
 

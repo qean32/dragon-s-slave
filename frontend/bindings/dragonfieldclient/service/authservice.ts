@@ -7,44 +7,28 @@ import { Call as $Call, CancellablePromise as $CancellablePromise } from "@wails
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore: Unused imports
-import * as model$0 from "../model/models.js";
-
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore: Unused imports
 import * as $models from "./models.js";
 
 export function Auth(email: string, password: string): $CancellablePromise<$models.AuthResult> {
-    return $Call.ByID(3579673147, email, password);
+    return $Call.ByID(653277954, email, password);
 }
 
 export function ChangePassword(newPassword: string): $CancellablePromise<void> {
-    return $Call.ByID(1497328524, newPassword);
-}
-
-export function GetUser(id: number): $CancellablePromise<model$0.User> {
-    return $Call.ByID(1023413344, id);
-}
-
-export function GetUsers(skip: number, take: number): $CancellablePromise<$models.UserListResult> {
-    return $Call.ByID(437453289, skip, take);
+    return $Call.ByID(3931488565, newPassword);
 }
 
 export function Logout(): $CancellablePromise<void> {
-    return $Call.ByID(1528271495);
+    return $Call.ByID(899136762);
 }
 
 export function Refresh(): $CancellablePromise<$models.AuthResult> {
-    return $Call.ByID(242920992);
+    return $Call.ByID(967609263);
 }
 
 export function Registration(name: string, email: string, password: string): $CancellablePromise<$models.AuthResult> {
-    return $Call.ByID(3773140276, name, email, password);
+    return $Call.ByID(422719045, name, email, password);
 }
 
 export function ResetPassword(email: string): $CancellablePromise<void> {
-    return $Call.ByID(1463721389, email);
-}
-
-export function UpdateUser(name: string | null, email: string | null, bio: string | null): $CancellablePromise<model$0.User> {
-    return $Call.ByID(2994655091, name, email, bio);
+    return $Call.ByID(1680646162, email);
 }

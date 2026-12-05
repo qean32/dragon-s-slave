@@ -1,23 +1,18 @@
-// src/service/tag.ts
 import {
     CreateTag,
     GetTags,
     DeleteTag,
-} from "../../bindings/dragonfieldclient/wails3/tagservice";
+} from "../../bindings/dragonfieldclient/service/tagservice";
 import type { Tag } from "../../bindings/dragonfieldclient/model/models";
-
-export interface TagListResult {
-    tags: Tag[];
-    total: number;
-}
+import { TagListResult } from "../../bindings/dragonfieldclient/service";
 
 export class TagService {
     async create(name: string): Promise<Tag> {
         return CreateTag(name);
     }
 
-    async list(skip = 0, take = 50, search: string | null = null): Promise<TagListResult> {
-        return GetTags(skip, take, search);
+    async list(search: string | null = null): Promise<TagListResult> {
+        return GetTags(search);
     }
 
     async delete(id: number): Promise<void> {

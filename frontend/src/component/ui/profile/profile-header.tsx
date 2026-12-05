@@ -1,16 +1,17 @@
 import { HiddenButton } from '@/component/ui';
 import { Title } from '@/component/ui/title';
 import { cn } from '@/lib/func';
-import type { userType } from '@/model';
+import type { User } from '@/model';
 import { ProfileStats } from './profile-stats';
 
 interface Props {
-    user: userType;
+    user: User;
     isOwner?: boolean;
     className?: string;
+    stats?: { works: number };
 }
 
-export const ProfileHeader = ({ user, isOwner = false, className }: Props) => {
+export const ProfileHeader = ({ user, isOwner = false, className, stats }: Props) => {
     const initial = user.name.trim().charAt(0).toUpperCase() || '?';
 
     return (
@@ -39,6 +40,11 @@ export const ProfileHeader = ({ user, isOwner = false, className }: Props) => {
                         <p className="mt-1 text-sm font-medium text-text-secondary">
                             {user.email}
                         </p>
+                        {user.role && (
+                            <span className="mt-1 inline-block rounded-full bg-border-hover px-2 py-0.5 text-xs font-medium text-text-secondary">
+                                {user.role}
+                            </span>
+                        )}
                     </div>
 
                     {isOwner && (
@@ -54,7 +60,9 @@ export const ProfileHeader = ({ user, isOwner = false, className }: Props) => {
                     </p>
                 )}
 
-                <ProfileStats items={[{ label: 'работ', value: user.stats.works },]} />
+                {stats && (
+                    <ProfileStats items={[{ label: 'работ', value: stats.works }]} />
+                )}
             </div>
         </section>
     );

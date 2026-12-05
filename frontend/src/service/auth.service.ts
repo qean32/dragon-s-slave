@@ -1,4 +1,7 @@
-// src/service/auth.ts
+import {
+    UpdateUser,
+    GetUser,
+} from "../../bindings/dragonfieldclient/service/userservice";
 import {
     Registration,
     Auth,
@@ -6,9 +9,7 @@ import {
     Logout,
     ResetPassword,
     ChangePassword,
-    UpdateUser,
-    GetUser,
-} from "../../bindings/dragonfieldclient/wails3/userservice";
+} from "../../bindings/dragonfieldclient/service/authservice";
 import type { User } from "../../bindings/dragonfieldclient/model/models";
 import type {
     registrationFormSchema,

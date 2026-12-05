@@ -1,37 +1,26 @@
 import { useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/func';
-import type { relatedType } from '@/model';
+import type { Card as CardModel } from '@/model';
 
 interface Props {
-    data: relatedType;
+    data: CardModel;
     variant?: 'grid' | 'slider';
     className?: string;
 }
 
 const SPARE = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAfP8eVFZ36a-UAn2_4lvtMlNErRUxJCFzUj4guck433nXWKMptf5uavY&s=10';
 
-const routeFor = (data: relatedType): string => {
-    switch (data.kind) {
-        case 'character': return `/character/${data.id}`;
-        case 'entity': return `/entity/${data.id}`;
-        case 'item': return `/item/${data.id}`;
-        case 'map': return `/map/${data.id}`;
-        case 'mechanics': return `/mechanics/${data.id}`;
-        default: {
-            const _exhaustive: never = data;
-            return _exhaustive;
-        }
-    }
-};
-
 export const Card = ({ data, variant = 'grid', className }: Props) => {
     const navigate = useNavigate();
-    const { title, subtitle, image } = mapEntity(data);
+
+    const title = data.name;
+    const subtitle = data.subtitle || data.subCategory?.name || data.category?.name;
+    const image = data.label || data.gallery?.[0] || SPARE;
 
     return (
         <button
             type="button"
-            onClick={() => navigate(routeFor(data))}
+            onClick={() => navigate(`/card/${data.id}`)}
             className={cn(
                 'group flex flex-col cursor-pointer text-left',
                 variant === 'grid' && 'w-full',
@@ -67,31 +56,3 @@ export const Card = ({ data, variant = 'grid', className }: Props) => {
         </button>
     );
 };
-
-function mapEntity(data: relatedType): {
-    title: string;
-    subtitle?: string;
-    image: string;
-} {
-    switch (data.kind) {
-        case 'character':
-            return {
-                title: data.name,
-                subtitle: data.otherNames[0],
-                image: data.label ?? data.gallery[0] ?? SPARE,
-            };
-        case 'entity':
-        case 'item':
-        case 'mechanics':
-        case 'map':
-            return {
-                title: data.name,
-                subtitle: data.kind,
-                image: data.label ?? data.gallery[0] ?? SPARE,
-            };
-        default: {
-            const _exhaustive: never = data;
-            return _exhaustive;
-        }
-    }
-}

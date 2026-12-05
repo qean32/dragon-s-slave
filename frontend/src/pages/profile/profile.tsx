@@ -1,25 +1,17 @@
 import { Layout } from '@/component/core';
 import { ProfileHeader, ProfileWorks } from '@/component/ui/profile';
-import { characterMock, entityMock, itemMock, mapMock, mechanicsMock } from '@/config';
-import { userType } from '@/model';
+import { cards } from '@/config';
+import type { User } from '@/model';
 
-export const MOCK_USER: userType = {
-    name: 'Nicolas Cage',
-    email: "",
+export const MOCK_USER: User = {
     id: 1,
+    name: 'Nicolas Cage',
+    email: '',
     bio: 'Разработчик миров, автор механик и персонажей. Люблю тёмное фэнтези и сложные системы.',
-    stats: {
-        works: 42,
-    },
+    role: 'author',
 };
 
-export const MOCK_WORKS = [
-    entityMock,
-    characterMock,
-    mechanicsMock,
-    mapMock,
-    itemMock,
-];
+export const MOCK_WORKS = cards;
 
 export const Profile = () => (
     <Layout
@@ -28,7 +20,11 @@ export const Profile = () => (
             { label: 'Профиль', href: '/profile' },
         ]}
     >
-        <ProfileHeader user={MOCK_USER} isOwner />
+        <ProfileHeader
+            user={MOCK_USER}
+            isOwner
+            stats={{ works: MOCK_WORKS.length }}
+        />
 
         <ProfileWorks works={MOCK_WORKS} className="mt-6 sm:mt-8" />
     </Layout>
