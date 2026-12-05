@@ -1,105 +1,65 @@
 package model
 
-// ==========================================
-// 1. БАЗОВЫЕ ТИПЫ (core)
-// ==========================================
+import "time"
 
-type IDType struct {
-	ID int `json:"id"`
+type IdType struct {
+	Id int `json:"id" gorm:"primaryKey;autoIncrement"`
 }
 
-// MediaType содержит общие поля для всех сущностей.
-// В Go мы не можем сделать union-тип как в TS, поэтому
-// для поля Related используем общий тип.
-type MediaType struct {
-	Rating      float64       `json:"rating"`
-	Description string        `json:"description"`
-	Votes       int           `json:"votes"`
-	Author      string        `json:"author"`
-	Related     []RelatedType `json:"related"`
-	Label       string        `json:"label"`
+type Category struct {
+	IdType
+	Name string `json:"name" gorm:"not null;size:255"`
 }
 
-// ==========================================
-// 2. СУЩНОСТИ (entities)
-// ==========================================
+type SubCategory struct {
+	IdType
+	Name string `json:"name" gorm:"not null;size:255"`
 
-type ItemType struct {
-	IDType
-	MediaType
-	Tags    []string `json:"tags"`
-	Name    string   `json:"name"`
-	Gallery []string `json:"gallery"`
-	Kind    string   `json:"kind"` // "item"
+	CategoryId int       `json:"categoryId"    gorm:"index;not null"`
+	Category   *Category `json:"category,omitempty"    gorm:"foreignKey:CategoryId"`
 }
 
-type MapType struct {
-	IDType
-	MediaType
-	Tags    []string `json:"tags"`
-	Name    string   `json:"name"`
-	Gallery []string `json:"gallery"`
-	Kind    string   `json:"kind"` // "map"
+type Card struct {
+	IdType
+
+	CategoryId    int `json:"categoryId"    gorm:"index;not null"`
+	SubCategoryId int `json:"subCategoryId" gorm:"index;not null"`
+	AuthorId      int `json:"authorId"      gorm:"index;not null"`
+
+	Attributes map[string]any `gorm:"serializer:json;type:jsonb"`
+
+	Category    *Category    `json:"category,omitempty"    gorm:"foreignKey:CategoryId"`
+	SubCategory *SubCategory `json:"subCategory,omitempty" gorm:"foreignKey:SubCategoryId"`
+	Author      *User        `json:"author,omitempty"      gorm:"foreignKey:AuthorId"`
+
+	Name        string `json:"name"        gorm:"not null;size:255"`
+	SubTitle    string `json:"subtitle"    gorm:"size:255"`
+	Description string `json:"description" gorm:"type:text"`
+
+	Label   string   `json:"label" gorm:"size:255"`
+	Gallery []string `json:"gallery" gorm:"serializer:json;type:jsonb"`
+
+	Tags    []Tag  `json:"tags" gorm:"serializer:json;type:jsonb;constraint:OnDelete:CASCADE;"`
+	Related []Card `json:"related,omitempty" gorm:"many2many:card_related;constraint:OnDelete:CASCADE;"`
+
+	CreatedAt time.Time `json:"createdAt"`
+	UpdatedAt time.Time `json:"updatedAt"`
 }
 
-type MechanicsType struct {
-	IDType
-	MediaType
-	Tags    []string `json:"tags"`
-	Name    string   `json:"name"`
-	Gallery []string `json:"gallery"`
-	Kind    string   `json:"kind"` // "mechanics"
+type Tag struct {
+	IdType
+	Name string `json:"name" gorm:"not null;uniqueIndex;size:100"`
 }
 
-type EntityType struct {
-	IDType
-	MediaType
-	Tags    []string `json:"tags"`
-	Name    string   `json:"name"`
-	Gallery []string `json:"gallery"`
-	Kind    string   `json:"kind"` // "entity"
-}
+type User struct {
+	IdType
+	Name  string `json:"name"  gorm:"not null;size:255"`
+	Email string `json:"email" gorm:"not null;uniqueIndex;size:255"`
+	Bio   string `json:"bio"   gorm:"type:text"`
+	Role  string `json:"role"  gorm:"not null;size:32;default:user;index"`
 
-type CharacterType struct {
-	IDType
-	MediaType
-	Kind       string   `json:"kind"` // "character"
-	Tags       []string `json:"tags"`
-	Name       string   `json:"name"`
-	OtherNames []string `json:"otherNames"`
-	Gallery    []string `json:"gallery"`
-}
+	ResetToken *string `json:"-"         gorm:"not null;uniqueIndex;size:64"`
 
-// RelatedType — плоская структура для поля Related.
-// Так как в Go нет union-типов, мы объединяем все возможные поля.
-// Поле Kind подскажет фронтенду, какой именно это тип.
-type RelatedType struct {
-	IDType
-	MediaType
-	Kind       string   `json:"kind"`
-	Tags       []string `json:"tags"`
-	Name       string   `json:"name"`
-	Gallery    []string `json:"gallery"`
-	OtherNames []string `json:"otherNames,omitempty"` // только для character
-}
-
-// ==========================================
-// 3. ПРОЧИЕ МОДЕЛИ (tag, user)
-// ==========================================
-
-type TagType struct {
-	IDType
-	Name string `json:"name"`
-}
-
-type UserStats struct {
-	Works int `json:"works"`
-}
-
-type UserType struct {
-	IDType
-	Email string    `json:"email"`
-	Bio   string    `json:"bio"`
-	Name  string    `json:"name"`
-	Stats UserStats `json:"stats"`
+	PasswordHash  string `json:"-" gorm:"not null;size:255"`
+	RefreshTokens []any  `json:"-" gorm:"foreignKey:UserId"`
 }
